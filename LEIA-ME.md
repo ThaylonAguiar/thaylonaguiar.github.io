@@ -650,3 +650,7 @@ Itens novos são sempre criados completos.
 
 ## v180
 - Etiqueta **NOVO** e filtro de itens novos agora valem por **30 dias** (antes 15). Passados os 30 dias, o item perde a etiqueta.
+
+## v181
+- **Backup mais rápido:** as fotos agora são baixadas 12 por vez (antes uma de cada vez), com nova tentativa se uma falhar e estimativa de tempo restante na mensagem.
+- Backup com muitas fotos é dividido em **partes de ~400 MB** (`...-parte01.zip`, `-parte02.zip`…), para não estourar a memória do navegador. Os dados (CSV/JSON) vão na parte 01. Se couber em um arquivo só, continua um arquivo só.

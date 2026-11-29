@@ -173,15 +173,21 @@ async function backup(fotos){const _m=fotos===true?"tudo":fotos===false?"dados":
  z.file("dados/backup_completo.json",JSON.stringify({gerado:new Date().toISOString(),itens:L,relacionamentos:[...ds],fotos:Object.fromEntries(IMG),overlay:db.dump()},null,1));
  z.file("LEIA-ME.txt","Backup do catalogo - Menor Preco Auto Pecas\r\n\r\ndados/ITENS.csv: todos os itens (abra no Excel; colunas ID, TITULO, REFERENCIA, GRUPO, ENDERECO, DESCRICAO).\r\ndados/RELACIONAMENTOS.csv: pares de itens relacionados.\r\ndados/backup_completo.json: tudo em formato de programa.\r\nfotos/: uma pasta por referencia, com as fotos numeradas (versoes reduzidas, ate 1000 px).\r\n");
  }
- let nf=0,err=0;
+ let nf=0,err=0,bytes=0,part=0,zp=z,stop=0;const nm="backup-catalogo-"+({dados:"dados",fotos:"imagens",tudo:"tudo"})[_m]+"-"+new Date().toISOString().slice(0,10);
+ const savePart=async(zz,name)=>{toast("Montando arquivo…");const b=await zz.generateAsync({type:"blob",compression:"STORE"});
+  try{await dl.save({filename:name+".zip",data:b});return true}catch(e){toast(e.code=="declined"?"Backup cancelado.":"Não foi possível salvar: "+(e.message||e.code));return false}};
+ const pn=n=>String(n).padStart(2,"0");
  if(_F){const byRk=new Map();M.forEach(x=>{const k=ik(x);if(k&&!byRk.has(k))byRk.set(k,x.r+(refCnt(rk(x.r))>1?'_'+x.id:''))});
-  const tot=[...IMG.values()].reduce((s,l)=>s+l.length,0);
-  for(const [k,ids] of IMG){if(LEGK.has(k))continue;const ref=byRk.get(k)||k;
-   for(let i=0;i<ids.length;i++){try{z.file("fotos/"+safeN(ref)+"/"+(i+1)+".jpg",await getB(ids[i]));nf++}catch(e){err++}
-    if((nf+err)%5==0)toast("Baixando fotos "+(nf+err)+" de "+tot+"…")}}}
- toast("Montando arquivo…");
- const b=await z.generateAsync({type:"blob",compression:"STORE"});
- try{await dl.save({filename:"backup-catalogo-"+({dados:"dados",fotos:"imagens",tudo:"tudo"})[_m]+"-"+new Date().toISOString().slice(0,10)+".zip",data:b});toast("Backup salvo. Fotos: "+nf+(err?" (falhas: "+err+")":""))}catch(e){toast(e.code=="declined"?"Backup cancelado.":"Não foi possível salvar: "+(e.message||e.code))}}
+  const jobs=[];for(const [k,ids] of IMG){if(LEGK.has(k))continue;const ref=byRk.get(k)||k;ids.forEach((id,i)=>jobs.push(["fotos/"+safeN(ref)+"/"+(i+1)+".jpg",id]))}
+  const tot=jobs.length,t0=Date.now(),CC=12,BATCH=240,LIM=400*1048576;
+  const get1=async id=>{try{return await getB(id)}catch(e){await new Promise(r=>setTimeout(r,400));return await getB(id)}};
+  for(let a=0;a<tot&&!stop;a+=BATCH){const bt=jobs.slice(a,a+BATCH);let nx=0;
+   await Promise.all(Array.from({length:Math.min(CC,bt.length)},async()=>{while(nx<bt.length){const jb=bt[nx++];try{const b=await get1(jb[1]);zp.file(jb[0],b);bytes+=b.size;nf++}catch(e){err++}
+    if((nf+err)%10==0){const d=nf+err,el=(Date.now()-t0)/1000,eta=d?Math.round(el/d*(tot-d)/60):0;toast("Baixando fotos "+d+" de "+tot+(eta>1?" · faltam ~"+eta+" min":"")+"…")}}}));
+   if(bytes>=LIM&&a+BATCH<tot){part++;if(!await savePart(zp,nm+"-parte"+pn(part))){stop=1;break}zp=new JSZip();bytes=0}}
+  if(stop)return}
+ const last=part?nm+"-parte"+pn(part+1):nm;
+ if(await savePart(zp,last))toast("Backup salvo"+(part?" em "+(part+1)+" arquivos":"")+". Fotos: "+nf+(err?" (falhas: "+err+")":""))}
 let SEL=new Set(),LB=[];
 function tg(id,on){on?SEL.add(id):SEL.delete(id);$("#nsel").textContent=SEL.size}
 function markAll(){const L=filt().slice(0,300),all=L.length&&L.every(x=>SEL.has(x.id));L.forEach(x=>all?SEL.delete(x.id):SEL.add(x.id));$("#nsel").textContent=SEL.size;const a=$("#mkall");if(a)a.classList.toggle("on",!all&&L.length>0);render()}

@@ -163,7 +163,14 @@ const safeN=s=>String(s||"").replace(/[\\/:*?"<>|]+/g,"_").trim()||"SEM_REF";
 const getB=async id=>{try{const r=await fetch("/_blob/"+id);if(!r.ok)throw 0;return await r.blob()}catch(e){return await new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.95)};im.onerror=no;im.src="/_blob/"+id})}};
 function backupAsk(){vShow(`<h2>Backup</h2><p class="mu">O que você quer salvar?</p><div style="display:grid;gap:8px"><button class="btn" onclick="backupGo('dados')"><b>BACKUP DOS DADOS</b><br><span class="mu">Itens, relacionamentos, versões e grupos (arquivo leve)</span></button><button class="btn" onclick="backupGo('fotos')"><b>BACKUP DAS IMAGENS</b><br><span class="mu">Só as fotos, uma pasta por referência</span></button><button class="btn" onclick="backupGo('tudo')"><b>BACKUP TUDO</b><br><span class="mu">Dados + imagens (tudo mesmo, pode demorar)</span></button></div>`)}
 function backupGo(m){$("#tv").style.display="none";backup(m)}
-async function backup(fotos){const _m=fotos===true?"tudo":fotos===false?"dados":fotos,_D=_m!="fotos",_F=_m!="dados";
+let BK=null;
+function bkBar(){let e=$("#bkp");if(!BK){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="bkp";e.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:80;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.45)";
+ e.innerHTML='<span id="bkt" style="flex:1;min-width:160px;font-size:13px"></span><button class="btn" id="bkpb" onclick="bkPause()"></button><button class="btn" onclick="bkCancel()">\u2715 Cancelar</button>';document.body.appendChild(e)}
+ $("#bkt").textContent=(BK.p?"\u23f8 Pausado \u00b7 ":"")+BK.t;$("#bkpb").textContent=BK.p?"\u25b6 Continuar":"\u23f8 Pausar"}
+function bkSet(t){if(!BK)return;BK.t=t;bkBar()}
+function bkPause(){if(BK){BK.p=!BK.p;bkBar()}}
+async function bkCancel(){if(!BK)return;const was=BK.p;BK.p=1;bkBar();if(!await askC("Cancelar o backup? O que ainda n\u00e3o foi salvo em arquivo ser\u00e1 descartado.")){BK.p=was;bkBar();return}BK.c=1;BK.p=0}
+async function backup(fotos){if(BK)return toast("J\u00e1 h\u00e1 um backup em andamento (barra no rodap\u00e9).");const _m=fotos===true?"tudo":fotos===false?"dados":fotos,_D=_m!="fotos",_F=_m!="dados";
  const dl=typeof claude!="undefined"?await claude.use("downloads"):null;
  if(!db||!dl||typeof JSZip=="undefined")return toast("Backup indisponível neste momento. Recarregue a página e tente de novo.");
  const z=new JSZip(),L=[...M.values()].sort((a,b)=>a.id.localeCompare(b.id));
@@ -173,6 +180,7 @@ async function backup(fotos){const _m=fotos===true?"tudo":fotos===false?"dados":
  z.file("dados/backup_completo.json",JSON.stringify({gerado:new Date().toISOString(),itens:L,relacionamentos:[...ds],fotos:Object.fromEntries(IMG),overlay:db.dump()},null,1));
  z.file("LEIA-ME.txt","Backup do catalogo - Menor Preco Auto Pecas\r\n\r\ndados/ITENS.csv: todos os itens (abra no Excel; colunas ID, TITULO, REFERENCIA, GRUPO, ENDERECO, DESCRICAO).\r\ndados/RELACIONAMENTOS.csv: pares de itens relacionados.\r\ndados/backup_completo.json: tudo em formato de programa.\r\nfotos/: uma pasta por referencia, com as fotos numeradas (versoes reduzidas, ate 1000 px).\r\n");
  }
+ BK=_F?{p:0,c:0,t:"Preparando\u2026"}:null;bkBar();try{
  let nf=0,err=0,bytes=0,part=0,zp=z,stop=0;const nm="backup-catalogo-"+({dados:"dados",fotos:"imagens",tudo:"tudo"})[_m]+"-"+new Date().toISOString().slice(0,10);
  const savePart=async(zz,name)=>{toast("Montando arquivo…");const b=await zz.generateAsync({type:"blob",compression:"STORE"});
   try{await dl.save({filename:name+".zip",data:b});return true}catch(e){toast(e.code=="declined"?"Backup cancelado.":"Não foi possível salvar: "+(e.message||e.code));return false}};
@@ -182,12 +190,12 @@ async function backup(fotos){const _m=fotos===true?"tudo":fotos===false?"dados":
   const tot=jobs.length,t0=Date.now(),CC=12,BATCH=240,LIM=400*1048576;
   const get1=async id=>{try{return await getB(id)}catch(e){await new Promise(r=>setTimeout(r,400));return await getB(id)}};
   for(let a=0;a<tot&&!stop;a+=BATCH){const bt=jobs.slice(a,a+BATCH);let nx=0;
-   await Promise.all(Array.from({length:Math.min(CC,bt.length)},async()=>{while(nx<bt.length){const jb=bt[nx++];try{const b=await get1(jb[1]);zp.file(jb[0],b);bytes+=b.size;nf++}catch(e){err++}
-    if((nf+err)%10==0){const d=nf+err,el=(Date.now()-t0)/1000,eta=d?Math.round(el/d*(tot-d)/60):0;toast("Baixando fotos "+d+" de "+tot+(eta>1?" · faltam ~"+eta+" min":"")+"…")}}}));
+   await Promise.all(Array.from({length:Math.min(CC,bt.length)},async()=>{while(nx<bt.length){while(BK.p&&!BK.c)await new Promise(r=>setTimeout(r,250));if(BK.c){stop=1;return}const jb=bt[nx++];try{const b=await get1(jb[1]);zp.file(jb[0],b);bytes+=b.size;nf++}catch(e){err++}
+    if((nf+err)%10==0){const d=nf+err,el=(Date.now()-t0)/1000,eta=d?Math.round(el/d*(tot-d)/60):0;bkSet("Baixando fotos "+d+" de "+tot+(eta>1?" · faltam ~"+eta+" min":"")+"…")}}}));
    if(bytes>=LIM&&a+BATCH<tot){part++;if(!await savePart(zp,nm+"-parte"+pn(part))){stop=1;break}zp=new JSZip();bytes=0}}
-  if(stop)return}
+  if(stop){toast("Backup cancelado.");return}}
  const last=part?nm+"-parte"+pn(part+1):nm;
- if(await savePart(zp,last))toast("Backup salvo"+(part?" em "+(part+1)+" arquivos":"")+". Fotos: "+nf+(err?" (falhas: "+err+")":""))}
+ if(await savePart(zp,last))toast("Backup salvo"+(part?" em "+(part+1)+" arquivos":"")+". Fotos: "+nf+(err?" (falhas: "+err+")":""))}finally{BK=null;bkBar()}}
 let SEL=new Set(),LB=[];
 function tg(id,on){on?SEL.add(id):SEL.delete(id);$("#nsel").textContent=SEL.size}
 function markAll(){const L=filt().slice(0,300),all=L.length&&L.every(x=>SEL.has(x.id));L.forEach(x=>all?SEL.delete(x.id):SEL.add(x.id));$("#nsel").textContent=SEL.size;const a=$("#mkall");if(a)a.classList.toggle("on",!all&&L.length>0);render()}

@@ -654,3 +654,6 @@ Itens novos são sempre criados completos.
 ## v181
 - **Backup mais rápido:** as fotos agora são baixadas 12 por vez (antes uma de cada vez), com nova tentativa se uma falhar e estimativa de tempo restante na mensagem.
 - Backup com muitas fotos é dividido em **partes de ~400 MB** (`...-parte01.zip`, `-parte02.zip`…), para não estourar a memória do navegador. Os dados (CSV/JSON) vão na parte 01. Se couber em um arquivo só, continua um arquivo só.
+
+## v182
+- **Backup com barra de controle:** durante o backup aparece uma barra no rodapé com o andamento (fotos baixadas, tempo restante), botão **⏸ Pausar / ▶ Continuar** e **✕ Cancelar** (pede confirmação). Dá para pausar, usar o catálogo normalmente e retomar depois, sem fechar a aba. Cancelar descarta o que ainda não foi salvo em arquivo (partes já salvas ficam). Só roda um backup por vez.

@@ -975,7 +975,7 @@ function filt(){
 var RF=0;try{RF=localStorage.getItem("rf")=="1"?1:0}catch(e){}
 var _f0=filt;filt=function(){const L=_f0.apply(this,arguments);if(RF)L.sort((a,b)=>(isOff(a)-isOff(b))||String(a.r||"~").localeCompare(String(b.r||"~"),"pt",{numeric:true,sensitivity:"base"}));return L};
 var SOFF=0;try{const _s=localStorage.getItem("soff");SOFF=_s=="1"?1:_s=="2"?2:_s=="3"?3:0}catch(e){}
-var _f1=filt;filt=function(){const L=_f1.apply(this,arguments);return SOFF==2?L.filter(x=>isOff(x)):SOFF?L:L.filter(x=>!isOff(x))};
+var _f1=filt;filt=function(){const L=_f1.apply(this,arguments);return SOFF==2?L.filter(x=>isOff(x)):SOFF?L:L.filter(x=>!isOff(x)||!!(ov.off.get(x.id)||{}).est)};
 function eyeUI(){const b=$("#beye");if(b){b.classList.toggle("on",SOFF==1);b.classList.toggle("eg",SOFF==2);b.classList.toggle("enw",SOFF==3)}}
 function setSoff(v){SOFF=v;try{localStorage.setItem("soff",SOFF)}catch(e){};eyeUI();shown=60;render();toast(SOFF==3?"Mostrando APENAS os itens NOVOS (últimos 15 dias).":SOFF==2?"Mostrando APENAS os itens desativados.":SOFF?"Mostrando também os itens desativados.":"Mostrando só os itens ativos.")}
 function togOffV(){setSoff((SOFF+1)%4)}

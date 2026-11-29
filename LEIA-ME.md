@@ -644,3 +644,6 @@ Itens novos são sempre criados completos.
 
 ## v178
 - Cadastrar item: sugestões do Título agora só pelo início da palavra (IN → INTERRUPTOR TERMICO), sem trazer títulos que apenas contêm o texto.
+
+## v179
+- Itens desativados **em estoque** (📦) agora aparecem no catálogo normalmente, também com o filtro de itens ativos (olho padrão). Os desativados sem estoque continuam escondidos, e só aparecem com o olho ligado.

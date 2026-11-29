@@ -647,3 +647,6 @@ Itens novos são sempre criados completos.
 
 ## v179
 - Itens desativados **em estoque** (📦) agora aparecem no catálogo normalmente, também com o filtro de itens ativos (olho padrão). Os desativados sem estoque continuam escondidos, e só aparecem com o olho ligado.
+
+## v180
+- Etiqueta **NOVO** e filtro de itens novos agora valem por **30 dias** (antes 15). Passados os 30 dias, o item perde a etiqueta.

@@ -657,3 +657,6 @@ Itens novos são sempre criados completos.
 
 ## v182
 - **Backup com barra de controle:** durante o backup aparece uma barra no rodapé com o andamento (fotos baixadas, tempo restante), botão **⏸ Pausar / ▶ Continuar** e **✕ Cancelar** (pede confirmação). Dá para pausar, usar o catálogo normalmente e retomar depois, sem fechar a aba. Cancelar descarta o que ainda não foi salvo em arquivo (partes já salvas ficam). Só roda um backup por vez.
+
+## v183
+- Tela de Backup: o botão "Fechar" virou um ✕ no canto superior direito.

@@ -161,9 +161,38 @@ function prev(i){rsel=i;const x=M.get(i);if(!x)return;document.querySelectorAll(
 const csvQ=s=>'"'+String(s==null?"":s).replace(/"/g,'""')+'"';
 const safeN=s=>String(s||"").replace(/[\\/:*?"<>|]+/g,"_").trim()||"SEM_REF";
 const getB=async id=>{try{const r=await fetch("/_blob/"+id);if(!r.ok)throw 0;return await r.blob()}catch(e){return await new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.95)};im.onerror=no;im.src="/_blob/"+id})}};
-function backupAsk(){vShow(`<div class="tht"><h2>Backup</h2><span class="tbn"><button type="button" class="ib wb" title="Fechar" onclick="$('#tv').style.display='none'">\u2715</button></span></div><p class="mu">O que você quer salvar?</p><div style="display:grid;gap:8px"><button class="btn" onclick="backupGo('dados')"><b>BACKUP DOS DADOS</b><br><span class="mu">Itens, relacionamentos, versões e grupos (arquivo leve)</span></button><button class="btn" onclick="backupGo('fotos')"><b>BACKUP DAS IMAGENS</b><br><span class="mu">Só as fotos, uma pasta por referência</span></button><button class="btn" onclick="backupGo('tudo')"><b>BACKUP TUDO</b><br><span class="mu">Dados + imagens (tudo mesmo, pode demorar)</span></button></div>`,1)}
+function backupAsk(){vShow(`<div class="tht"><h2>Backup</h2><span class="tbn"><button type="button" class="ib wb" title="Fechar" onclick="$('#tv').style.display='none'">\u2715</button></span></div><p class="mu">O que você quer salvar?</p><div style="display:grid;gap:8px"><button class="btn" onclick="backupGo('dados')"><b>BACKUP DOS DADOS</b><br><span class="mu">Itens, relacionamentos, versões e grupos (arquivo leve)</span></button><button class="btn" onclick="backupGo('fotos')"><b>BACKUP DAS IMAGENS</b><br><span class="mu">Só as fotos, uma pasta por referência</span></button><button class="btn" onclick="fotoAudit()"><b>CONFERIR FOTOS</b><br><span class="mu">Compara as fotos do catálogo com as do Drive (só leitura, não altera nada)</span></button><button class="btn" onclick="backupGo('tudo')"><b>BACKUP TUDO</b><br><span class="mu">Dados + imagens (tudo mesmo, pode demorar)</span></button></div>`,1)}
 function backupGo(m){$("#tv").style.display="none";backup(m)}
-let BK=null;
+let BK=null,FAU=null;
+async function fotoAudit(){const as=typeof claude!="undefined"?await claude.use("assets"):null;
+ $("#tv").style.display="none";toast("Conferindo fotos\u2026");
+ const isL=k=>LEGK.has(k)||!/^id_/.test(k),cur=[],leg=[];IMG.forEach((ids,k)=>(isL(k)?leg:cur).push([k,ids]));
+ const curSet=new Set(),dupId=new Map();let nref=0;cur.forEach(([k,ids])=>ids.forEach(i=>{nref++;if(curSet.has(i))dupId.set(i,(dupId.get(i)||1)+1);curSet.add(i)}));
+ const legSet=new Set();let lref=0;leg.forEach(([k,ids])=>ids.forEach(i=>{lref++;legSet.add(i)}));const legOnly=[...legSet].filter(i=>!curSet.has(i));
+ const semItem=cur.filter(([k,ids])=>ids.length&&!M.has(k.replace(/^id_/,""))),comFoto=cur.filter(([k,ids])=>ids.length);
+ const seen=new Map(),coli=[];comFoto.forEach(([k])=>{const x=M.get(k.replace(/^id_/,""));if(!x)return;const n=safeN(x.r+(refCnt(rk(x.r))>1?"_"+x.id:"")).toLowerCase();if(seen.has(n))coli.push([seen.get(n),k]);else seen.set(n,k)});
+ let D=null;if(as&&as.list){try{D=await as.list(n=>toast("Lendo o Drive\u2026 "+n))}catch(e){D={err:e.message||String(e)}}}
+ let dr=null;if(D&&!D.err){const dI=new Set(D.photos.map(f=>f.id)),all=new Set([...curSet,...legSet]);
+  const fid=new Set();D.photos.forEach(f=>(f.parents||[]).forEach(q=>fid.add(q)));
+  dr={fotos:D.photos.length,pastas:D.folders.length,pastasComFoto:D.folders.filter(f=>fid.has(f.id)).length,orf:D.photos.filter(f=>!all.has(f.id)),quebr:[...curSet].filter(i=>!dI.has(i)),quebL:legOnly.filter(i=>!dI.has(i))}}
+ FAU={cur,comFoto,semItem,nref,curSet,dupId,leg,lref,legOnly,coli,dr,D};
+ const row=(a,b,c)=>`<tr><td>${a}</td><td style="text-align:right"><b>${b}</b></td><td class="mu">${c||""}</td></tr>`;
+ let h=`<div class="tht"><h2>Conferir fotos</h2><span class="tbn"><button type="button" class="ib wb" title="Fechar" onclick="$('#tv').style.display='none'">\u2715</button></span></div><table class="ghp" style="width:100%">`+
+ row("Pastas no backup (uma por item com foto)",comFoto.length)+row("Fotos vinculadas aos itens",nref,"o que o backup salva")+row("Fotos diferentes (sem repetir)",curSet.size,dupId.size?dupId.size+" aparecem mais de uma vez":"")+
+ row("Pastas com nome repetido (mudando s\u00f3 maiusculas)",coli.length,"o backup agora separa estas pastas pelo ID")+row("Fotos de itens que n\u00e3o existem mais",semItem.reduce((s,[k,i])=>s+i.length,0),semItem.length+" item(ns)")+
+ row("Registros antigos (por refer\u00eancia)",lref,leg.length+" chaves; o backup ignora")+row("Fotos s\u00f3 nos registros antigos",legOnly.length,legOnly.length?"N\u00c3O entram no backup":"ok: tudo j\u00e1 est\u00e1 por ID");
+ if(dr)h+=row("Fotos no Drive",dr.fotos,"todas as imagens do app")+row("Pastas no Drive",dr.pastas,dr.pastasComFoto+" com foto, "+(dr.pastas-dr.pastasComFoto)+" vazias")+row("Fotos no Drive que nenhum item usa",dr.orf.length,"sobras (n\u00e3o apago nada)")+row("Fotos vinculadas que n\u00e3o est\u00e3o no Drive",dr.quebr.length,dr.quebr.length?"vao falhar no backup":"ok")+(legOnly.length?row("Fotos s\u00f3 antigas que faltam no Drive",dr.quebL.length):"");
+ else h+=row("Drive",D&&D.err?"erro":"n\u00e3o lido",D&&D.err?esc(D.err):"entre com o Google e abra de novo");
+ h+=`</table><div class="row"><button class="btn" onclick="fotoRel()">Baixar relat\u00f3rio (CSV)</button></div>`;
+ vShow(h,1)}
+async function fotoRel(){const a=FAU;if(!a)return;const dl=typeof claude!="undefined"?await claude.use("downloads"):null;if(!dl)return toast("Download indispon\u00edvel.");
+ const L=["TIPO;ID_ITEM_OU_FOTO;REFERENCIA;TITULO;QTD"];const it=k=>M.get(String(k).replace(/^id_/,""))||{};
+ a.comFoto.forEach(([k,ids])=>{const x=it(k);L.push(["ITEM_COM_FOTO",k.replace(/^id_/,""),x.r,x.t,ids.length].map(csvQ).join(";"))});
+ a.semItem.forEach(([k,ids])=>L.push(["FOTO_DE_ITEM_INEXISTENTE",k,"","",ids.length].map(csvQ).join(";")));
+ a.coli.forEach(([p,q])=>L.push(["PASTA_REPETIDA",q.replace(/^id_/,""),(it(q)||{}).r,(it(q)||{}).t,p].map(csvQ).join(";")));
+ a.legOnly.forEach(i=>L.push(["SO_NO_REGISTRO_ANTIGO",i,"","",1].map(csvQ).join(";")));
+ if(a.dr){a.dr.orf.forEach(f=>L.push(["NO_DRIVE_SEM_ITEM",f.id,(f.appProperties||{}).ref||"",f.name,1].map(csvQ).join(";")));a.dr.quebr.forEach(i=>L.push(["VINCULADA_FORA_DO_DRIVE",i,"","",1].map(csvQ).join(";")))}
+ try{await dl.save({filename:"conferencia-fotos-"+new Date().toISOString().slice(0,10)+".csv",data:new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv"})});toast("Relat\u00f3rio salvo.")}catch(e){toast(e.code=="declined"?"Cancelado.":"N\u00e3o foi poss\u00edvel salvar: "+(e.message||e.code))}}
 function bkBar(){let e=$("#bkp");if(!BK){if(e)e.remove();return}if(!e){e=document.createElement("div");e.id="bkp";e.style.cssText="position:fixed;left:8px;right:8px;bottom:8px;z-index:80;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.45)";
  e.innerHTML='<span id="bkt" style="flex:1;min-width:160px;font-size:13px"></span><button class="btn" id="bkpb" onclick="bkPause()"></button><button class="btn" onclick="bkCancel()">\u2715 Cancelar</button>';document.body.appendChild(e)}
  $("#bkt").textContent=(BK.p?"\u23f8 Pausado \u00b7 ":"")+BK.t;$("#bkpb").textContent=BK.p?"\u25b6 Continuar":"\u23f8 Pausar"}
@@ -186,7 +215,7 @@ async function backup(fotos){if(BK)return toast("J\u00e1 h\u00e1 um backup em an
   try{await dl.save({filename:name+".zip",data:b});return true}catch(e){toast(e.code=="declined"?"Backup cancelado.":"Não foi possível salvar: "+(e.message||e.code));return false}};
  const pn=n=>String(n).padStart(2,"0");
  if(_F){const byRk=new Map();M.forEach(x=>{const k=ik(x);if(k&&!byRk.has(k))byRk.set(k,x.r+(refCnt(rk(x.r))>1?'_'+x.id:''))});
-  const jobs=[];for(const [k,ids] of IMG){if(LEGK.has(k))continue;const ref=byRk.get(k)||k;ids.forEach((id,i)=>jobs.push(["fotos/"+safeN(ref)+"/"+(i+1)+".jpg",id]))}
+  const jobs=[],usedN=new Set();for(const [k,ids] of IMG){if(LEGK.has(k)||!ids.length)continue;const base=safeN(byRk.get(k)||k);let nmF=base,c=1;while(usedN.has(nmF.toLowerCase()))nmF=base+"_"+k.replace(/^id_/,"")+(c>1?"_"+c:""),c++;usedN.add(nmF.toLowerCase());ids.forEach((id,i)=>jobs.push(["fotos/"+nmF+"/"+(i+1)+".jpg",id]))}
   const tot=jobs.length,t0=Date.now(),CC=12,BATCH=240,LIM=400*1048576;
   const get1=async id=>{try{return await getB(id)}catch(e){await new Promise(r=>setTimeout(r,400));return await getB(id)}};
   for(let a=0;a<tot&&!stop;a+=BATCH){const bt=jobs.slice(a,a+BATCH);let nx=0;

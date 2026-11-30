@@ -660,3 +660,8 @@ Itens novos são sempre criados completos.
 
 ## v183
 - Tela de Backup: o botão "Fechar" virou um ✕ no canto superior direito.
+
+## v184
+- Backup > **CONFERIR FOTOS** (só leitura): compara as fotos do catálogo com as do Drive. Mostra pastas no backup, fotos vinculadas, fotos repetidas, fotos de itens que não existem mais, registros antigos (por referência) e fotos que só existem neles, fotos e pastas no Drive, sobras no Drive (nenhum item usa) e fotos vinculadas que não estão no Drive. Botão "Baixar relatório (CSV)" lista cada caso. Nada é apagado nem alterado.
+- Backup: pastas cujo nome só difere por maiúsculas/minúsculas (que se fundiriam ao extrair no Windows) agora ganham o ID no nome.
+- Aviso: o total antigo do backup (~21 mil) contava também os registros antigos por referência; o número certo de fotos a salvar é o atual.

@@ -55,7 +55,7 @@
   }
 
   /* ---------- status ---------- */
-  var VERSION = "v183", lastErr = "";
+  var VERSION = "v184", lastErr = "";
   var state = "init";
   var testMode = false, tdata = null, testPh = [], gShow = false;
   function visitor() { return !testMode && localStorage.getItem("signed") !== "1"; }
@@ -414,6 +414,24 @@
       }
       if (last && last.auth) { setSt("login"); last.message = "Entre com o Google (toque no aviso do topo)"; }
       throw last;
+    },
+    /* diagnostico: lista tudo que o app tem no Drive (fotos e pastas) */
+    list: async function (onProg) {
+      if (testMode || visitor()) return null;
+      await ensure();
+      async function all(q) {
+        var out = [], tok = "";
+        do {
+          var u = API + "/files?pageSize=1000&fields=" + encodeURIComponent("nextPageToken,files(id,name,parents,mimeType,appProperties)") + "&q=" + encodeURIComponent(q) + (tok ? "&pageToken=" + encodeURIComponent(tok) : "");
+          var j = await (await gf(u)).json();
+          out = out.concat(j.files || []); tok = j.nextPageToken || "";
+          if (onProg) onProg(out.length);
+        } while (tok);
+        return out;
+      }
+      var photos = await all("trashed=false and mimeType contains 'image/'");
+      var folders = await all("trashed=false and mimeType='application/vnd.google-apps.folder'");
+      return { photos: photos, folders: folders, root: st.meta.photos };
     },
     organize: async function (pairs, onProg) {
       if (testMode || visitor()) return { ok: 0, bad: 0, skipped: pairs.length };

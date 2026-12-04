@@ -665,3 +665,7 @@ Itens novos são sempre criados completos.
 - Backup > **CONFERIR FOTOS** (só leitura): compara as fotos do catálogo com as do Drive. Mostra pastas no backup, fotos vinculadas, fotos repetidas, fotos de itens que não existem mais, registros antigos (por referência) e fotos que só existem neles, fotos e pastas no Drive, sobras no Drive (nenhum item usa) e fotos vinculadas que não estão no Drive. Botão "Baixar relatório (CSV)" lista cada caso. Nada é apagado nem alterado.
 - Backup: pastas cujo nome só difere por maiúsculas/minúsculas (que se fundiriam ao extrair no Windows) agora ganham o ID no nome.
 - Aviso: o total antigo do backup (~21 mil) contava também os registros antigos por referência; o número certo de fotos a salvar é o atual.
+
+## v185
+- **Código exato:** ao pesquisar no campo Código um código inteiro (ex.: 1212), o item que tem exatamente esse código (ou essa referência) sobe para o topo da lista e o título fica **verde**. Os demais itens que só contêm o texto continuam abaixo, na ordem de antes. Em grupos de itens, o grupo com um item exato também sobe.
+- **Códigos e marcas em MAIÚSCULAS:** digitar em minúsculo vira maiúsculo na hora (descrição do cadastro/edição, + e 🔧 dos códigos, edição direta da célula). Códigos já cadastrados em minúsculo passam a aparecer em maiúsculo em todas as telas; no texto do item eles são gravados em maiúsculo na próxima vez que o item for salvo.

@@ -669,3 +669,6 @@ Itens novos são sempre criados completos.
 ## v185
 - **Código exato:** ao pesquisar no campo Código um código inteiro (ex.: 1212), o item que tem exatamente esse código (ou essa referência) sobe para o topo da lista e o título fica **verde**. Os demais itens que só contêm o texto continuam abaixo, na ordem de antes. Em grupos de itens, o grupo com um item exato também sobe.
 - **Códigos e marcas em MAIÚSCULAS:** digitar em minúsculo vira maiúsculo na hora (descrição do cadastro/edição, + e 🔧 dos códigos, edição direta da célula). Códigos já cadastrados em minúsculo passam a aparecer em maiúsculo em todas as telas; no texto do item eles são gravados em maiúsculo na próxima vez que o item for salvo.
+
+## v186
+- Código exato (verde/topo): a barra "/" faz parte do código e não separa códigos. Só vírgula, ponto e vírgula e "|" separam. Assim pesquisar C, B ou 1 não marca como exato itens com códigos como AKX35711/C, DS7Z/6600/B ou CU2422/1; pesquisar o código inteiro (ex.: AKX35711/C ou AKX35711) continua funcionando.

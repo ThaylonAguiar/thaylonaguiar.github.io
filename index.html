@@ -1600,7 +1600,7 @@ var _nwf=filt;filt=function(){const L=_nwf.apply(this,arguments);if(SOFF==3){con
 var _em0=expMot;expMot=function(d){return upCods(_em0(d))};
 /* codigo exato: item com o codigo digitado inteiro vai para o topo e o titulo fica verde */
 var _kx0=filt;filt=function(){const L=_kx0.apply(this,arguments),kc=norm(($("#fk")||{}).value||"").replace(/[^A-Z0-9]/g,"");L.forEach(x=>{x._kx=false});if(!kc)return L;
- const E=[],R=[];L.forEach(x=>{if(!x._k)x._k=codeKeys(x);if(x._k.includes(kc)){x._kx=true;E.push(x)}else R.push(x)});return E.concat(R)};
+ const E=[],R=[];L.forEach(x=>{if(!x._kk){const k=new Set(),r=cpt(x.r);if(r)k.add(r);parse(x).cods.forEach(c=>String(c[1]).split(/[,;|]/).forEach(z=>{const w=cpt(z);if(w)k.add(w)}));x._kk=k}if(x._kk.has(kc)){x._kx=true;E.push(x)}else R.push(x)});return E.concat(R)};
 var _nwc=clr;clr=function(){NWF=null;return _nwc.apply(this,arguments)};
 var _nwr=render;render=function(){const v=_nwr.apply(this,arguments);const c=$("#cnt");if(c&&NWF)c.innerHTML=c.textContent+' · <a href="#" onclick="impVer(null);return false" style="color:var(--ac)">só itens da importação — mostrar todos</a>';return v};
 function impVer(ids){NWF=ids?new Set(ids):null;try{loClose()}catch(e){}const m=document.getElementById("imv");if(m)m.style.display="none";shown=60;render()}

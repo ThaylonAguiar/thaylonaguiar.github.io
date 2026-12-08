@@ -675,3 +675,6 @@ Itens novos são sempre criados completos.
 
 ## v187
 - **Tabela de aplicações mais limpa:** quando Marca e Modelo se repetem em linhas seguidas (ex.: KA 1.0 8V com anos 2004>2009 e 2012>2016), só a primeira linha mostra a marca e o modelo; as seguintes ficam em branco. Vale para todas as tabelas de aplicações e acompanha a pesquisa (linhas escondidas não contam). O texto continua lá (só transparente), então editar a célula e pesquisar funcionam igual.
+
+## v188
+- Correção da v187 (tabela de aplicações): linhas seguidas com a mesma Marca+Modelo agora formam um **grupo**: a 1ª linha mostra Marca e Modelo; as demais ficam sem nome **e sem a linha divisória** entre elas (só mudam De, Até e Obs.). Não usa mais texto transparente: a pesquisa não deixa mais caixas de realce vazias nem faz a Marca sumir em outras linhas. Acompanha a pesquisa (linhas escondidas não contam).

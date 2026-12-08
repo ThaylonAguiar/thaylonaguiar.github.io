@@ -678,3 +678,7 @@ Itens novos são sempre criados completos.
 
 ## v188
 - Correção da v187 (tabela de aplicações): linhas seguidas com a mesma Marca+Modelo agora formam um **grupo**: a 1ª linha mostra Marca e Modelo; as demais ficam sem nome **e sem a linha divisória** entre elas (só mudam De, Até e Obs.). Não usa mais texto transparente: a pesquisa não deixa mais caixas de realce vazias nem faz a Marca sumir em outras linhas. Acompanha a pesquisa (linhas escondidas não contam).
+
+## v189
+- **Sugestões ao cadastrar:** ao lado de "Colar tabela do distribuidor" há um seletor: *todas* · *sem montadora/código/EAN* (carros continuam) · *sem carros* (montadora/código/EAN continuam) · *sem nenhuma sugestão*. A escolha fica salva neste aparelho.
+- **Vários motores numa linha:** `#80 1.3, 1.6, 1.8, 2.3   1985 > 1988` ou `#PASSAT 1.5 8V, 1.6 8V, 2.0 20V, 3.6 36V   1995 > 2012` viram uma linha na tabela para cada motor, com os mesmos anos e observações. A descrição fica como foi digitada. Uma linha de anos logo abaixo (`2000 > 2005`) também vale para todos os motores. Só separa por vírgula quando todos os trechos começam com cilindrada (1.6, 2.0…); vírgulas dentro de ( ) não contam.

@@ -672,3 +672,6 @@ Itens novos são sempre criados completos.
 
 ## v186
 - Código exato (verde/topo): a barra "/" faz parte do código e não separa códigos. Só vírgula, ponto e vírgula e "|" separam. Assim pesquisar C, B ou 1 não marca como exato itens com códigos como AKX35711/C, DS7Z/6600/B ou CU2422/1; pesquisar o código inteiro (ex.: AKX35711/C ou AKX35711) continua funcionando.
+
+## v187
+- **Tabela de aplicações mais limpa:** quando Marca e Modelo se repetem em linhas seguidas (ex.: KA 1.0 8V com anos 2004>2009 e 2012>2016), só a primeira linha mostra a marca e o modelo; as seguintes ficam em branco. Vale para todas as tabelas de aplicações e acompanha a pesquisa (linhas escondidas não contam). O texto continua lá (só transparente), então editar a célula e pesquisar funcionam igual.

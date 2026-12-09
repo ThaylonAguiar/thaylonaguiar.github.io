@@ -699,3 +699,8 @@ Itens novos são sempre criados completos.
 - A lista da esquerda vem **ordenada**: certos primeiro, incertos por último; cada linha tem barra colorida, a etiqueta e o item do cadastro com que coincidiu. Botões **CERTO / PROVÁVEL / INCERTO** (com contagem) no topo filtram a aba; clicar de novo limpa o filtro.
 - Na lista da direita, cada coincidência mostra a cor e "título igual/parecido/diferente".
 - Ao abrir o lote, as coincidências são recalculadas, então itens já importados na lista perdem a junção automática errada (junções feitas por você à mão continuam).
+
+## v193
+- **Corrigido (Códigos coincidem):** itens em que você já tinha clicado em "desfazer mesclagem" mantinham a coincidência antiga (calculada antes do título pesar), por isso sensor aparecia como **CERTO** com flange. Agora as coincidências são recalculadas para todos os itens ao abrir o lote; sua escolha de manter separado continua valendo, mas o rótulo (certo/provável/incerto) é sempre o atual.
+- Os botões **CERTO / PROVÁVEL / INCERTO** passaram para dentro do painel "Do lote · Códigos coincidem" (abaixo do título, acima da lista).
+- O botão **↩ desfazer mesclagem** aparece em todo item que está sendo juntado (automático ou manual).

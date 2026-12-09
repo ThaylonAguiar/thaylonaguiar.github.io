@@ -690,3 +690,12 @@ Itens novos são sempre criados completos.
 
 ## v191
 - **Pop-up de EAN:** agora abre com o **botão direito** do mouse (ou segurando o dedo no celular) sobre o código, e não mais no clique simples. O clique normal volta a só mover o cursor. Fora de um código da seção `CÓDIGOS:`, o menu normal do navegador continua aparecendo.
+
+## v192
+- **Importar lote · Códigos coincidem:** o **título** agora pesa na coincidência. Antes, um código original longo (6+ caracteres) bastava para juntar automaticamente, mesmo com título de outro tipo (ex.: sensor de nível x flange). Agora o tipo do título (a parte antes do `-`) é comparado com o item do cadastro:
+  - **CERTO** (verde): código/EAN igual **e** título igual (ignora DE/DO/DA e abreviações como COMB. = COMBUSTIVEL). Só estes são juntados automaticamente.
+  - **PROVÁVEL** (amarelo): código igual e título parecido (começa pelo mesmo tipo, mas tem palavras diferentes). Não junta sozinho; confira e use *Juntar*.
+  - **INCERTO** (vermelho): código igual, mas título de outro tipo. Fica como item novo, a menos que você junte à mão.
+- A lista da esquerda vem **ordenada**: certos primeiro, incertos por último; cada linha tem barra colorida, a etiqueta e o item do cadastro com que coincidiu. Botões **CERTO / PROVÁVEL / INCERTO** (com contagem) no topo filtram a aba; clicar de novo limpa o filtro.
+- Na lista da direita, cada coincidência mostra a cor e "título igual/parecido/diferente".
+- Ao abrir o lote, as coincidências são recalculadas, então itens já importados na lista perdem a junção automática errada (junções feitas por você à mão continuam).

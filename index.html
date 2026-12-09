@@ -469,7 +469,7 @@ function eanCands(v){const m=new Map(),used=new Set();let mode="a";
  return{list:[...m.values()],used}}
 
 /* EAN por clique no código (campo de descrição) */
-function eanLoc(ta){const v=ta.value,pos=ta.selectionStart,a=v.lastIndexOf("\n",pos-1)+1;let b=v.indexOf("\n",pos);if(b<0)b=v.length;const line=v.slice(a,b),L=v.slice(0,a).split("\n");let mode="a";
+function eanLoc(ta){const v=ta.value,pos=(ta.selectionStart+ta.selectionEnd)>>1,a=v.lastIndexOf("\n",pos-1)+1;let b=v.indexOf("\n",pos);if(b<0)b=v.length;const line=v.slice(a,b),L=v.slice(0,a).split("\n");let mode="a";
  L.forEach(l0=>{const l=l0.trim();if(!l)return;if(/^C[ÓO]DIGOS?\s*:?\s*$/i.test(l)){mode="c";return}if(/^EANS?\b/i.test(l)){mode="e";return}if(/^OBSERVA[ÇC][ÃA]O\s*:?\s*$/i.test(l)){mode="o";return}if(mode=="c"&&/^[^:]+:\s*$/.test(l))mode="o"});
  if(mode!="c")return null;const m=line.match(/^([^:]+):\s*(.*)$/);if(!m||!m[2].trim())return null;const co=line.indexOf(":");if(pos-a<=co)return null;
  const rel=pos-a;let s0=co+1,e0=line.length;for(let i=rel-1;i>co;i--)if(/[,;|]/.test(line[i])){s0=i+1;break}for(let i=rel;i<line.length;i++)if(/[,;|]/.test(line[i])){e0=i;break}
@@ -495,8 +495,8 @@ function eanAsk(ta,loc){return new Promise(res=>{const old=document.getElementBy
  i.oninput=()=>{warn=false;m.style.color="";m.textContent=""};
  o.addEventListener("mousedown",e=>{if(e.target===o)fim(null)});setTimeout(()=>{i.focus();i.select()},30)})}
 var _eanBusy=false;
-document.addEventListener("click",async e=>{const ta=e.target;if(!ta||ta.id!="xd"||ta.tagName!="TEXTAREA"||_eanBusy)return;if(ta.selectionStart!=ta.selectionEnd)return;
- const loc=eanLoc(ta);if(!loc)return;_eanBusy=true;try{const lsg=$("#lsg");if(lsg)lsg.style.display="none";const pos=ta.selectionStart,d=await eanAsk(ta,loc);
+document.addEventListener("contextmenu",async e=>{const ta=e.target;if(!ta||ta.id!="xd"||ta.tagName!="TEXTAREA"||_eanBusy)return;
+ const loc=eanLoc(ta);if(!loc)return;e.preventDefault();_eanBusy=true;try{const lsg=$("#lsg");if(lsg)lsg.style.display="none";const pos=ta.selectionEnd,d=await eanAsk(ta,loc);
   if(d){const before=ta.value,nv=eanPut(before,loc.code,d);if(nv!=before){const st=ta.scrollTop;ta.value=nv;ta.dispatchEvent(new Event("input",{bubbles:true}));if(lsg)lsg.style.display="none";ta.scrollTop=st}toast("EAN salvo: "+loc.code)}
   ta.focus();try{ta.setSelectionRange(pos,pos)}catch(_){}if(lsg)lsg.style.display="none"}finally{_eanBusy=false}});
 var SGM="all";try{SGM=localStorage.getItem("sgm")||"all"}catch(e){}

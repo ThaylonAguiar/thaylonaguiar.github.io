@@ -687,3 +687,6 @@ Itens novos são sempre criados completos.
 - **Sugestões da descrição:** ao digitar `C` a primeira sugestão passa a ser **CÓDIGOS**; ao digitar `E`, **EAN** (antes vinham depois das montadoras).
 - **EAN com barra:** na seção `EAN:`, a sugestão agora mostra o código completo (`xxxx/yy`) em vez de só `xxxx`. Ao escolher, já entra `CODIGO: ` e é só colar o número.
 - **EAN pelo clique no código:** na seção `CÓDIGOS:` (linhas `MARCA: cod1, cod2/yy`), clique em cima de um código e abre uma janelinha para colar/ler o código de barras. Enter salva: o app cria o bloco `EAN:` (ou usa o que já existe) e grava `CODIGO: NUMERO`. Se o código já tem EAN, o campo vem preenchido e salvar substitui. Aceita 8, 12, 13 ou 14 dígitos; se o dígito verificador não confere, avisa e pede Enter de novo. Esc cancela.
+
+## v191
+- **Pop-up de EAN:** agora abre com o **botão direito** do mouse (ou segurando o dedo no celular) sobre o código, e não mais no clique simples. O clique normal volta a só mover o cursor. Fora de um código da seção `CÓDIGOS:`, o menu normal do navegador continua aparecendo.

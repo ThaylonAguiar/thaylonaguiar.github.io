@@ -682,3 +682,8 @@ Itens novos são sempre criados completos.
 ## v189
 - **Sugestões ao cadastrar:** ao lado de "Colar tabela do distribuidor" há um seletor: *todas* · *sem montadora/código/EAN* (carros continuam) · *sem carros* (montadora/código/EAN continuam) · *sem nenhuma sugestão*. A escolha fica salva neste aparelho.
 - **Vários motores numa linha:** `#80 1.3, 1.6, 1.8, 2.3   1985 > 1988` ou `#PASSAT 1.5 8V, 1.6 8V, 2.0 20V, 3.6 36V   1995 > 2012` viram uma linha na tabela para cada motor, com os mesmos anos e observações. A descrição fica como foi digitada. Uma linha de anos logo abaixo (`2000 > 2005`) também vale para todos os motores. Só separa por vírgula quando todos os trechos começam com cilindrada (1.6, 2.0…); vírgulas dentro de ( ) não contam.
+
+## v190
+- **Sugestões da descrição:** ao digitar `C` a primeira sugestão passa a ser **CÓDIGOS**; ao digitar `E`, **EAN** (antes vinham depois das montadoras).
+- **EAN com barra:** na seção `EAN:`, a sugestão agora mostra o código completo (`xxxx/yy`) em vez de só `xxxx`. Ao escolher, já entra `CODIGO: ` e é só colar o número.
+- **EAN pelo clique no código:** na seção `CÓDIGOS:` (linhas `MARCA: cod1, cod2/yy`), clique em cima de um código e abre uma janelinha para colar/ler o código de barras. Enter salva: o app cria o bloco `EAN:` (ou usa o que já existe) e grava `CODIGO: NUMERO`. Se o código já tem EAN, o campo vem preenchido e salvar substitui. Aceita 8, 12, 13 ou 14 dígitos; se o dígito verificador não confere, avisa e pede Enter de novo. Esc cancela.

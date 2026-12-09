@@ -454,7 +454,7 @@ function dCtx(ta){const pos=ta.selectionStart==null?ta.value.length:ta.selection
     if(mk&&V.car.has(mk))add("",V.car.get(mk));else V.car.forEach((c,m)=>add(V.ma.get(m)?V.ma.get(m).n:m,c));
     {const CO=new Intl.Collator("pt");[...pool.values()].filter(e=>q==""||norm(e.n).startsWith(q)||(q.length>=2&&norm(e.n).includes(" "+q))).sort((a,b)=>CO.compare(a.b,b.b)||a.en-b.en||a.v-b.v).slice(0,80).forEach(e=>out.push([e.n,e.h||(V.ma.get(mk)?V.ma.get(mk).n:ma)]))}}}
   else if(t&&!/[:\-]/.test(t[0]+(t.includes(":")?":":""))&&t.length<=20&&/^[A-Za-z\u00c0-\u00ff .]+$/.test(t)){kind="m";const q=norm(t);top(V.ma,q,e=>out.push([e.n,e.c+" itens"]));
-    [["C\u00d3DIGOS","se\u00e7\u00e3o"]].forEach(s=>{if(norm(s[0]).startsWith(q))out.push(s)})}}
+    out.unshift(...[["C\u00d3DIGOS","se\u00e7\u00e3o"],["EAN","se\u00e7\u00e3o"]].filter(s=>norm(s[0]).startsWith(q)))}}
  if(mode=="e"&&t&&/^[A-Za-z0-9.\-\/ ]{1,40}$/.test(t)){const E=eanCands(ta.value),q=cnk(t);if(q){kind="e";E.list.forEach(e=>{const k=cnk(e[0]);if(k.indexOf(q)==0&&k!=q&&!E.used.has(k))out.push([e[0],e[1]])})}}
  return{kind,out,ls,pos,cur,tg}}
 const cnk=z=>String(z||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -465,8 +465,40 @@ function eanCands(v){const m=new Map(),used=new Set();let mode="a";
   if(/^OBSERVA[\u00c7C][\u00c3A]O\s*:?\s*$/i.test(l)){mode="o";return}
   if(mode=="e"){used.add(cnk(l));return}
   if(mode=="c"){const q=l.match(/^([^:]+):\s*(.*)$/);if(!q)return;if(!q[2].trim()){mode="o";return}
-   q[2].split(/[,;\/|]/).forEach(z=>{z=z.trim();const k=cnk(z);if(k.length>=3&&!m.has(k))m.set(k,[z,q[1].trim().toUpperCase()])})}});
+   q[2].split(/[,;|]/).forEach(z=>{z=z.trim();const k=cnk(z);if(k.length>=3&&!m.has(k))m.set(k,[z,q[1].trim().toUpperCase()])})}});
  return{list:[...m.values()],used}}
+
+/* EAN por clique no código (campo de descrição) */
+function eanLoc(ta){const v=ta.value,pos=ta.selectionStart,a=v.lastIndexOf("\n",pos-1)+1;let b=v.indexOf("\n",pos);if(b<0)b=v.length;const line=v.slice(a,b),L=v.slice(0,a).split("\n");let mode="a";
+ L.forEach(l0=>{const l=l0.trim();if(!l)return;if(/^C[ÓO]DIGOS?\s*:?\s*$/i.test(l)){mode="c";return}if(/^EANS?\b/i.test(l)){mode="e";return}if(/^OBSERVA[ÇC][ÃA]O\s*:?\s*$/i.test(l)){mode="o";return}if(mode=="c"&&/^[^:]+:\s*$/.test(l))mode="o"});
+ if(mode!="c")return null;const m=line.match(/^([^:]+):\s*(.*)$/);if(!m||!m[2].trim())return null;const co=line.indexOf(":");if(pos-a<=co)return null;
+ const rel=pos-a;let s0=co+1,e0=line.length;for(let i=rel-1;i>co;i--)if(/[,;|]/.test(line[i])){s0=i+1;break}for(let i=rel;i<line.length;i++)if(/[,;|]/.test(line[i])){e0=i;break}
+ const code=line.slice(s0,e0).trim();if(cnk(code).length<3)return null;return{code,brand:m[1].trim().toUpperCase()}}
+function eanPut(txt,code,dig){const L=txt.split("\n"),k=cnk(code),row=code+": "+dig,pat=/^(?:(.*?)\s*[:\-]?\s+)?([\d][\d\s,;\/]*)$|^(.*?)\s*:\s*([\d][\d\s,;\/]*)$/;
+ let h=L.findIndex(l=>/^\s*EANS?(?:[ \t:]|$)/i.test(l));
+ if(h>=0){let last=h;for(let i=h+1;i<L.length;i++){const l=L[i].trim();if(!l)continue;if(pat.test(l)){last=i;const lb=(l.match(/^(.*?)\s*[:\-]?\s+[\d][\d\s,;\/]*$/)||l.match(/^(.*?)\s*:/)||[])[1]||"";if(cnk(lb)==k){L[i]=row;return L.join("\n")}}else break}
+  L.splice(last+1,0,row);if(last==h&&/^\s*EANS?\s*:?\s*\S/i.test(L[h])){}return L.join("\n")}
+ let c=L.findIndex(l=>/^\s*C[ÓO]DIGOS?\s*:?\s*$/i.test(l)),o=-1;for(let i=c+1;i<L.length;i++)if(/^\s*OBSERVA[ÇC][ÃA]O\s*:?/i.test(L[i])){o=i;break}
+ const head=(o<0?L:L.slice(0,o)),tail=o<0?[]:L.slice(o);while(head.length&&!head[head.length-1].trim())head.pop();
+ return head.concat(["","","EAN:",row],tail.length?["",""].concat(tail):[]).join("\n")}
+function eanAsk(ta,loc){return new Promise(res=>{const old=document.getElementById("eanpop");if(old)old.remove();
+ const o=document.createElement("div");o.id="eanpop";o.className="ov";o.style.cssText="display:block;z-index:70";
+ o.innerHTML=`<div class="pane" style="max-width:380px;margin-top:12vh"><h3 style="margin:0 0 4px">EAN do código</h3><div style="margin-bottom:8px"><b>${esc(loc.code)}</b> <span class="mu">${esc(loc.brand)}</span></div><input id="eanin" inputmode="numeric" autocomplete="off" placeholder="Cole ou leia o código de barras" style="width:100%"><div id="eanmsg" class="mu" style="font-size:12px;min-height:16px;margin-top:4px"></div><div class="row"><button class="btn p" id="eany">Salvar</button><button class="btn" id="eann">Cancelar</button></div></div>`;
+ document.body.appendChild(o);const i=o.querySelector("#eanin"),m=o.querySelector("#eanmsg");let warn=false;
+ const ex=(()=>{const k=cnk(loc.code);let r="",mode="a";ta.value.split("\n").forEach(l0=>{const l=l0.trim();if(/^EANS?(?:[ \t:]|$)/i.test(l)){mode="e";return}if(mode=="e"){const q=l.match(/^(.*?)\s*[:\-]?\s+([\d][\d\s,;\/]*)$/)||l.match(/^(.*?)\s*:\s*([\d][\d\s,;\/]*)$/);if(q&&cnk(q[1])==k)r=q[2].trim()}});return r})();
+ if(ex){i.value=ex;m.textContent="Já tem EAN: salvar substitui."}
+ const fim=v=>{o.remove();res(v)};
+ const ok=()=>{const d=i.value.replace(/\D/g,"");if(!/^(\d{8}|\d{12,14})$/.test(d)){m.style.color="#e55";m.textContent="EAN deve ter 8, 12, 13 ou 14 dígitos.";warn=false;return}
+  if(!gtin(d)&&!warn){m.style.color="#e90";m.textContent="Dígito verificador não confere. Enter de novo para salvar assim mesmo.";warn=true;return}fim(d)};
+ o.querySelector("#eany").onclick=ok;o.querySelector("#eann").onclick=()=>fim(null);
+ i.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();ok()}else if(e.key=="Escape"){e.preventDefault();fim(null)}};
+ i.oninput=()=>{warn=false;m.style.color="";m.textContent=""};
+ o.addEventListener("mousedown",e=>{if(e.target===o)fim(null)});setTimeout(()=>{i.focus();i.select()},30)})}
+var _eanBusy=false;
+document.addEventListener("click",async e=>{const ta=e.target;if(!ta||ta.id!="xd"||ta.tagName!="TEXTAREA"||_eanBusy)return;if(ta.selectionStart!=ta.selectionEnd)return;
+ const loc=eanLoc(ta);if(!loc)return;_eanBusy=true;try{const lsg=$("#lsg");if(lsg)lsg.style.display="none";const pos=ta.selectionStart,d=await eanAsk(ta,loc);
+  if(d){const before=ta.value,nv=eanPut(before,loc.code,d);if(nv!=before){const st=ta.scrollTop;ta.value=nv;ta.dispatchEvent(new Event("input",{bubbles:true}));if(lsg)lsg.style.display="none";ta.scrollTop=st}toast("EAN salvo: "+loc.code)}
+  ta.focus();try{ta.setSelectionRange(pos,pos)}catch(_){}if(lsg)lsg.style.display="none"}finally{_eanBusy=false}});
 var SGM="all";try{SGM=localStorage.getItem("sgm")||"all"}catch(e){}
 function sgmSet(v){SGM=v;try{localStorage.setItem("sgm",v)}catch(e){}const l=$("#lsg");if(l)l.style.display="none";toast(v=="off"?"Sugestões desativadas.":v=="nomc"?"Sugestões de montadora, código e EAN desativadas (carros continuam).":v=="nocar"?"Sugestões de carros desativadas (montadora, código e EAN continuam).":"Todas as sugestões ativas.")}
 function dSug(ta){upLive(ta);const ls0=$("#lsg"),c=dCtx(ta);DS=c;if(SGM=="off"||(SGM=="nomc"&&/^[mbe]$/.test(c.kind))||(SGM=="nocar"&&/^[ct]$/.test(c.kind))){ls0.style.display="none";return}if(!c.out.length){ls0.style.display="none";return}
@@ -476,7 +508,7 @@ function dSug(ta){upLive(ta);const ls0=$("#lsg"),c=dCtx(ta);DS=c;if(SGM=="off"||
  if(innerHeight-y<230){ls0.style.top="";ls0.style.bottom=(innerHeight-(y-lh))+"px";ls0.style.maxHeight=Math.max(120,y-lh-12)+"px"}else{ls0.style.bottom="";ls0.style.top=(y+2)+"px";ls0.style.maxHeight=Math.min(300,innerHeight-y-12)+"px"}
  ls0.innerHTML=c.out.map((o,i)=>`<div class="sgi" onclick="dPick(${i})"><span>${esc(o[0])}</span><span class="mu">${esc(o[1])}</span></div>`).join("");ls0.style.display="block"}
 function dPick(i){const ta=$("#xd"),c=DS;if(!c||!c.out[i])return;const nm=c.out[i][0],v=ta.value,rest=v.slice(c.pos),eol=rest.indexOf("\n"),ev=c.pos+(eol<0?rest.length:eol),line=v.slice(c.ls,ev);
- if(c.kind=="e"){ta.value=v.slice(0,c.ls)+nm+v.slice(ev);const cp=c.ls+nm.length;ta.focus();try{ta.setSelectionRange(cp,cp)}catch(e){}$("#lsg").style.display="none";DS=null;ta.dispatchEvent(new Event("input",{bubbles:true}));return}
+ if(c.kind=="e"){const nm=c.out[i][0]+": ";ta.value=v.slice(0,c.ls)+nm+v.slice(ev);const cp=c.ls+nm.length;ta.focus();try{ta.setSelectionRange(cp,cp)}catch(e){}$("#lsg").style.display="none";DS=null;ta.dispatchEvent(new Event("input",{bubbles:true}));return}
  if(c.kind=="t"){const a=c.ls+c.tg.ts,b=c.pos+c.tg.te,nm2=c.out[i][0];ta.value=v.slice(0,a)+nm2+v.slice(b);const cp=a+nm2.length;ta.focus();try{ta.setSelectionRange(cp,cp)}catch(e){}$("#lsg").style.display="none";DS=null;ta.dispatchEvent(new Event("input",{bubbles:true}));return}
  let cl,ins;
  if(c.kind=="c"){const m=line.slice(1).search(/\s{2,}|\s\d{4}\s*>|\s>/);cl=m<0?line.length:1+m;ins="#"+nm+(line.slice(cl).trim()?"":"   ")}

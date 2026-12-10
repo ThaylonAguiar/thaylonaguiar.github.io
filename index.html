@@ -1012,7 +1012,10 @@ function build(){
  gs.forEach(p=>GR.has(p[0])&&GR.get(p[0]).items.add(p[1]));
 }
 function parse(x){
- if(x._a)return x._a;const a={apps:[],cods:[],notes:[],eans:[]};let mode="a",ma="",stk=false,lm=null;const expMo=mo=>{if(mo.indexOf(",")<0||/[()]/.test(mo))return[mo];const i=mo.search(/\d\.\d/);if(i<0)return[mo];const pre=mo.slice(0,i).trimEnd(),ps=mo.slice(i).split(",").map(z=>z.trim()).filter(Boolean);if(ps.length<2||!ps.every(z=>/^\d\.\d/.test(z)))return[mo];return ps.map(z=>(pre?pre+" ":"")+z)};
+ if(x._a)return x._a;const a={apps:[],cods:[],notes:[],eans:[]};let mode="a",ma="",stk=false,lm=null;const expMo=mo=>{if(mo.indexOf(",")<0||/[()]/.test(mo))return[mo];const E=/\d\.\d/,i=mo.search(E);if(i<0)return[mo];const pre=mo.slice(0,i).trimEnd(),ps=mo.slice(i).split(",").map(z=>z.trim()).filter(Boolean);if(ps.length>1&&ps.every(z=>/^\d\.\d/.test(z)))return ps.map(z=>(pre?pre+" ":"")+z);
+  const qs=mo.split(",").map(z=>z.trim()).filter(Boolean);if(qs.length<2)return[mo];const nm=z=>/^[A-Za-z\u00c0-\u00ff]{3}/.test(z);
+  const ls=qs[qs.length-1],li=ls.search(E);if(li>0&&nm(ls)&&qs.slice(0,-1).every(z=>nm(z)&&!E.test(z))){const sf=ls.slice(li);return qs.slice(0,-1).map(z=>z+" "+sf).concat([ls])}
+  let cur="";const out=[];for(const z of qs){if(/^\d\.\d/.test(z)){if(!cur)return[mo];out.push(cur+" "+z)}else{const k=z.search(E);if(k<=0||!nm(z))return[mo];cur=z.slice(0,k).trimEnd();out.push(z)}}return out};
  const y2=s=>/^\d{4}$/.test(s)?+s:/^\d{2}$/.test(s)?(+s>35?1900:2000)+ +s:0,eadd=(br,v)=>{const g=String(v).split(/[\s,;\/]+/).filter(z=>/^\d{8,14}$/.test(z));g.forEach(z=>{if(!a.eans.some(q=>q[1]==z))a.eans.push([br||"",z])});return g.length>0};
  x.d.split(/\r?\n/).forEach((l,_ix)=>{const _n0=a.apps.length,_c0=a.cods.length;((l)=>{l=l.trim();if(!l)return;if(!/^(?:\d{4}|X{4}|\?{4})\s*>/.test(l))lm=null;
   if(/^EANS?(?:[ \t:]|$)/i.test(l)){mode="e";const rs=l.replace(/^EANS?\s*:?\s*/i,"");if(rs){const m=rs.match(/^(?:(.*?)\s*[:\-]?\s+)?([\d][\d\s,;\/]*)$/);if(m)eadd((m[1]||"").trim(),m[2]);else if(!/\d/.test(rs))a.notes.push(rs)}return}

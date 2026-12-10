@@ -704,3 +704,9 @@ Itens novos são sempre criados completos.
 - **Corrigido (Códigos coincidem):** itens em que você já tinha clicado em "desfazer mesclagem" mantinham a coincidência antiga (calculada antes do título pesar), por isso sensor aparecia como **CERTO** com flange. Agora as coincidências são recalculadas para todos os itens ao abrir o lote; sua escolha de manter separado continua valendo, mas o rótulo (certo/provável/incerto) é sempre o atual.
 - Os botões **CERTO / PROVÁVEL / INCERTO** passaram para dentro do painel "Do lote · Códigos coincidem" (abaixo do título, acima da lista).
 - O botão **↩ desfazer mesclagem** aparece em todo item que está sendo juntado (automático ou manual).
+
+## v194
+- **Vários carros na mesma linha:** na tabela de aplicações, `#TEMPRA 2.0 16V, TIPO 2.0 16V 1994 > XXXX` agora vira **uma linha por carro** na tabela (Tempra 2.0 16V e Tipo 2.0 16V), sem precisar repetir a linha no texto. Também vale:
+  - `#TEMPRA, TIPO 2.0 16V 1994 > XXXX` (motor só no final, vale para todos);
+  - `#TEMPRA 2.0 16V, TIPO 2.0 16V, 1.6 8V` (motor sem nome herda o carro anterior, aqui o Tipo).
+  - O formato antigo `#CLIO 1.0 8V, 1.6 16V` continua igual. Linhas com parênteses ou sem motor (`#PALIO (FIRE), UNO`) não são separadas, para não quebrar versões; o texto salvo não é alterado.

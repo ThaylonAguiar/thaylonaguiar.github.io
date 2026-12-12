@@ -713,3 +713,6 @@ Itens novos são sempre criados completos.
 
 ## v195
 - Cadastrar item: clicar com o **botão direito** (ou segurar o dedo no celular) no 📦 fixa "DESATIVADO + EM ESTOQUE" nos próximos cadastros (fica salvo no aparelho). O 📦 ganha contorno branco enquanto estiver fixo; botão direito de novo desliga.
+
+## v196
+- Observação por código: em `CÓDIGOS:` escreva a observação entre `()` ou `[]` logo após o código (`MTE: K20034 (COMPLETA: CARCAÇA + VALVULA + SENSOR)`). Na tabela de Códigos o código aparece limpo, com um **❗ vermelho** à direita; passar o mouse (ou tocar) mostra a observação. Busca, Google, EAN e importação de lote usam só o código, sem a observação. O texto salvo na descrição não muda.

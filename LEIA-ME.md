@@ -710,3 +710,6 @@ Itens novos são sempre criados completos.
   - `#TEMPRA, TIPO 2.0 16V 1994 > XXXX` (motor só no final, vale para todos);
   - `#TEMPRA 2.0 16V, TIPO 2.0 16V, 1.6 8V` (motor sem nome herda o carro anterior, aqui o Tipo).
   - O formato antigo `#CLIO 1.0 8V, 1.6 16V` continua igual. Linhas com parênteses ou sem motor (`#PALIO (FIRE), UNO`) não são separadas, para não quebrar versões; o texto salvo não é alterado.
+
+## v195
+- Cadastrar item: clicar com o **botão direito** (ou segurar o dedo no celular) no 📦 fixa "DESATIVADO + EM ESTOQUE" nos próximos cadastros (fica salvo no aparelho). O 📦 ganha contorno branco enquanto estiver fixo; botão direito de novo desliga.

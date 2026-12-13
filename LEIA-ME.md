@@ -716,3 +716,8 @@ Itens novos são sempre criados completos.
 
 ## v196
 - Observação por código: em `CÓDIGOS:` escreva a observação entre `()` ou `[]` logo após o código (`MTE: K20034 (COMPLETA: CARCAÇA + VALVULA + SENSOR)`). Na tabela de Códigos o código aparece limpo, com um **❗ vermelho** à direita; passar o mouse (ou tocar) mostra a observação. Busca, Google, EAN e importação de lote usam só o código, sem a observação. O texto salvo na descrição não muda.
+
+## v197
+- **Importar lote:** clicar num item do lote abre a tabela dele logo abaixo (sem precisar da setinha) e fecha a anterior. Só fica aberta a tabela do item selecionado.
+- Quando o item é **CERTO** (ou já está sendo juntado), a tabela do item do **cadastro** correspondente abre sozinha na direita, para comparar. Clicar em outro item do cadastro troca a aberta; a setinha ▾ recolhe.
+- **Versão no topo ("Sincronizado · vNNN")** corrigida: estava fixa em v189. Agora mostra a versão do service worker em uso e acompanha as próximas atualizações sozinha.

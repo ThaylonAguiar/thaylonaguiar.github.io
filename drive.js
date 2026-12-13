@@ -55,7 +55,7 @@
   }
 
   /* ---------- status ---------- */
-  var VERSION = "v189", lastErr = "";
+  var VERSION = "v197", lastErr = "";
   var state = "init";
   var testMode = false, tdata = null, testPh = [], gShow = false;
   function visitor() { return !testMode && localStorage.getItem("signed") !== "1"; }
@@ -118,6 +118,17 @@
     e.textContent = testMode ? "🧪 MODO TESTE (nada é salvo) · " + VERSION : visitor() ? "👁 Visitante (só consulta) · " + VERSION : (T[s] || s) + " · " + VERSION;
     e.style.cursor = (s === "login" || s === "nocid" || s === "err") ? "pointer" : "";
   }
+
+  /* versão exibida = versão do service worker que está rodando (não precisa editar aqui a cada atualização) */
+  try {
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.addEventListener("message", function (e) {
+        if (e.data && e.data.ver && e.data.ver !== VERSION) { VERSION = e.data.ver; try { setSt(state); } catch (x) {} }
+      });
+      var askVer = function () { var c = navigator.serviceWorker.controller; if (c) c.postMessage("ver"); };
+      askVer(); navigator.serviceWorker.addEventListener("controllerchange", askVer);
+    }
+  } catch (e) {}
 
   /* ---------- login Google (GIS, fluxo de token) ---------- */
   var tok = null, tokExp = 0, pend = null, pendI = false;

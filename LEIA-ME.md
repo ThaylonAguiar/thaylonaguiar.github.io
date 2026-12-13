@@ -729,3 +729,6 @@ Itens novos são sempre criados completos.
 
 ## v199
 - **Importar lote: ✏️ editar antes de importar.** Cada item da lista do lote ganhou o botão ✏️ (ao lado de 🚫 e do upload). Abre um editor com **Referência, Título, Grupo, Subgrupo e a Descrição inteira** (observações do topo, aplicações e `CÓDIGOS:`), no mesmo formato da ficha. Ao salvar, o item fica com a etiqueta **EDITADO**, as coincidências com o cadastro são recalculadas (se a nova referência já existir, vai para a aba Mesclar) e o que você editou é o que será importado. Nada é gravado no cadastro até importar; as edições ficam guardadas junto com a lista do lote.
+
+## v200
+- **Editar item do lote (✏️): fotos.** O editor ganhou a área **Fotos**: mostra as fotos que o item já tem no lote, **Ctrl+V cola imagem** da área de transferência (pode colar várias), ou "escolher arquivos". Cada foto tem um ✕ para tirar antes de importar. As fotos coladas entram na importação junto com as do lote (e seguem a opção Imagens: mesclar soma, substituir troca).

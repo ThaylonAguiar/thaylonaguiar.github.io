@@ -721,3 +721,8 @@ Itens novos são sempre criados completos.
 - **Importar lote:** clicar num item do lote abre a tabela dele logo abaixo (sem precisar da setinha) e fecha a anterior. Só fica aberta a tabela do item selecionado.
 - Quando o item é **CERTO** (ou já está sendo juntado), a tabela do item do **cadastro** correspondente abre sozinha na direita, para comparar. Clicar em outro item do cadastro troca a aberta; a setinha ▾ recolhe.
 - **Versão no topo ("Sincronizado · vNNN")** corrigida: estava fixa em v189. Agora mostra a versão do service worker em uso e acompanha as próximas atualizações sozinha.
+
+## v198
+- **Mesclar aplicações de verdade (importar lote):** linhas do mesmo carro (montadora + modelo + motor + válvulas) com anos que se tocam ou se sobrepõem viram **uma linha só**: anos juntos (menor > maior; `XXXX` vence), extras e combustível somados sem repetir (`GAS.`=GASOLINA, `ALC.`/`ALCOOL`=ETANOL). Só vira linha separada quando há lacuna real de anos. A linha reescrita sai sem parênteses; as linhas que não mudam ficam exatamente como estavam. Linhas com vários carros ou sem ano seguem comparadas pelo texto.
+- Ao mesclar, os carros do mesmo modelo ficam juntos (sem linha em branco entre eles); linha em branco só entre modelos diferentes.
+- **Fotos:** "Imagens → MESCLAR" agora **soma** as fotos do lote às que o item já tem (antes só entrava se o item não tivesse nenhuma). SUBSTITUIR continua trocando tudo. Não há checagem de foto repetida; se vier uma igual, apague na ficha do item.

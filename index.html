@@ -1205,6 +1205,13 @@ function mergeDesc(o,n,op){op=Object.assign({a:"m",c:"m",o:"m"},op||{});o=String
  if(!o)return op.a=="n"&&op.c=="n"&&op.o=="n"?[o,false]:[n,true];
  const nz=t=>t.replace(/\s+/g," ").trim().toUpperCase(),ck=t=>t.toUpperCase().replace(/[^A-Z0-9]/g,"");
  const cmp=(a,b)=>a.localeCompare(b,"pt");
+ const FSY={GAS:"GASOLINA",ALC:"ETANOL",ALCOOL:"ETANOL","ÁLCOOL":"ETANOL"};
+ const carT=tl=>{const T=[],add=x=>{x=x.trim().toUpperCase();if(!x)return;const n=ck(x),w=FSY[n]||null,s2=w||x;const n2=ck(s2);if(n2&&!T.some(z=>z.n==n2))T.push({s:s2,n:n2})};
+  let r=tl||"";r=r.replace(/\(([^)]*)\)/g,(_,g)=>{g.split(/[,;]/).forEach(add);return" "}).replace(/\[([^\]]*)\]/g,(_,g)=>{g.split(/[,;\/]/).forEach(add);return" "});r.split(/[,;]/).forEach(add);return T};
+ const carP=c=>{if(/\n/.test(c))return null;const m=String(c).trim().match(/^#\s*(.+?)\s+(\d{4})\s*>\s*(\d{4}|XXXX)(?:\s+(.*))?$/);if(!m)return null;const h=m[1].trim();if(/,/.test(h))return null;return{h,k:nz(h),a:+m[2],b:m[3]=="XXXX"?1e9:+m[3],t:carT(m[4])}};
+ const carL=(h,a,b,t)=>("#"+h+"   "+a+" > "+(b>=1e9?"XXXX":b)+(t.length?" "+t.map(z=>z.s).join(", "):"")).trim();
+ const carM=c=>{const m=String(c).match(/^#\s*(.*?)(?:\s+\d[.,]\d|\s{2,}|\s+\d{4}\s*>|$)/);return nz(m?m[1]:c)};
+ const carJ=L=>L.map((c,i)=>i?(carM(c)==carM(L[i-1])?"\n":"\n\n")+c:c).join("");
  const par=t=>{const R={o:[],m:[],c:null,r:null,e:null};t.split(/\n(?:[ \t]*\n){2,}/).map(x=>x.trim()).filter(Boolean).forEach(b=>{const L=b.split("\n"),h=L[0].trim();
   if(/^C[ÓO]DIGOS/i.test(h))R.c=R.c?R.c+"\n"+L.slice(0).join("\n"):b;else if(/^RELA[ÇC]/i.test(h))R.r=b;else if(/^EAN/i.test(h))R.e=b;
   else if(/:\s*$/.test(h)&&(L[1]||"").trim()[0]=="#")R.m.push({n:h.replace(/:\s*$/,"").trim(),cars:L.slice(1).reduce((q,l)=>{const z=l.replace(/\s+$/,"");if(z.trim()[0]=="#")q.push(z);else if(z.trim()&&q.length)q[q.length-1]+="\n"+z;return q},[])});else R.o.push(b)});return R};
@@ -1214,7 +1221,13 @@ function mergeDesc(o,n,op){op=Object.assign({a:"m",c:"m",o:"m"},op||{});o=String
  if(op.a=="s"){if(N.m.length&&JSON.stringify(O.m)!=JSON.stringify(N.m)){O.m=N.m;ch=true}}
  else if(op.a=="m")N.m.forEach(nm=>{let om=O.m.find(x=>nz(x.n)==nz(nm.n));
   if(!om){om={n:nm.n,cars:[]};let i=O.m.findIndex(x=>cmp(nz(x.n),nz(nm.n))>0);if(i<0)i=O.m.length;O.m.splice(i,0,om);ch=true}
-  nm.cars.forEach(c=>{if(om.cars.some(x=>nz(x)==nz(c)))return;let i=om.cars.findIndex(x=>cmp(nz(x),nz(c))>0);if(i<0)i=om.cars.length;om.cars.splice(i,0,c);ch=true})});
+  nm.cars.forEach(c=>{if(om.cars.some(x=>nz(x)==nz(c)))return;
+   const p=carP(c);
+   if(p){let a=p.a,b=p.b,G=[],again=true;while(again){again=false;om.cars.forEach((x,i)=>{if(G.includes(i))return;const q=carP(x);if(q&&q.k==p.k&&a<=q.b+1&&b>=q.a-1){G.push(i);a=Math.min(a,q.a);b=Math.max(b,q.b);again=true}})}
+    if(G.length){G.sort((x,y)=>x-y);const q0=carP(om.cars[G[0]]);let T=[];G.forEach(i=>carP(om.cars[i]).t.forEach(z=>{if(!T.some(y=>y.n==z.n))T.push(z)}));let tn=0;p.t.forEach(z=>{if(!T.some(y=>y.n==z.n)){T.push(z);tn=1}});
+     if(G.length==1&&a==q0.a&&b==q0.b&&!tn)return;
+     om.cars[G[0]]=carL(q0.h,a,b,T);for(let j=G.length-1;j>0;j--)om.cars.splice(G[j],1);ch=true;return}}
+   let i=om.cars.findIndex(x=>cmp(nz(x),nz(c))>0);if(i<0)i=om.cars.length;om.cars.splice(i,0,c);ch=true})});
  let cod=O.c;
  if(op.c=="s"){if(N.c&&nz(N.c)!=nz(O.c||"")){cod=N.c;ch=true}}
  else if(op.c=="m"&&N.c){const nl=N.c.split("\n").slice(1).map(x=>x.trim()).filter(Boolean);
@@ -1225,7 +1238,7 @@ function mergeDesc(o,n,op){op=Object.assign({a:"m",c:"m",o:"m"},op||{});o=String
  if(op.o!="n"){if(!O.r&&N.r){O.r=N.r;ch=true}}
  if(N.e){if(op.c=="s"){if(nz(N.e)!=nz(O.e||"")){O.e=N.e;ch=true}}else if(op.c=="m"){if(!O.e){O.e=N.e;ch=true}else{const ol=O.e.split("\n"),dg=t=>t.replace(/\D/g,"");N.e.split("\n").slice(1).map(x=>x.trim()).filter(Boolean).forEach(l=>{const d=dg(l);if(d&&!ol.some(x=>dg(x)==d)){ol.push(l);ch=true}});O.e=ol.join("\n")}}}
  if(!ch)return[o,false];
- return[[...O.o,...O.m.map(m=>m.n+":\n"+m.cars.join("\n\n")),cod,O.r,O.e].filter(Boolean).join("\n\n\n\n"),true]}
+ return[[...O.o,...O.m.map(m=>m.n+":\n"+carJ(m.cars)),cod,O.r,O.e].filter(Boolean).join("\n\n\n\n"),true]}
 const nk=r=>norm(r).replace(/[^A-Z0-9]+/g,"");
 const v3=n=>String(n).padStart(3,"0");
 const vlist=id=>((ov.ver.get(id)||{}).v)||[];
@@ -1270,7 +1283,7 @@ async function mgGo(){const P=M.get(MGP);if(!P||MG.length<2)return;const O=MG.fi
 function loAll(v){["a","c","o","i"].forEach(k=>{const e=document.querySelector('input[name="lo_'+k+'"][value="'+v+'"]');if(e)e.checked=true})}
 async function askLoteOpts(n,dflt){
  const row=(k,l,h,dv)=>`<div style="margin:7px 0"><b>${l}</b>${h?` <span class="mu" style="font-size:11px">${h}</span>`:""}<div style="display:flex;gap:12px;margin-top:2px">${[["s","SUBSTITUIR"],["m","MESCLAR"],["n","NADA"]].map(o=>`<label style="display:flex;gap:4px;align-items:center;font-size:13px"><input type="radio" name="lo_${k}" value="${o[0]}"${o[0]==dv?" checked":""}>${o[1]}</label>`).join("")}</div></div>`;
- const h=`<b>Importar lote</b> (${n} itens)<div class="mu" style="margin:4px 0">Vale para itens que JÁ existem. Itens novos são criados completos.</div><div style="margin:6px 0"><button type="button" class="btn" style="padding:3px 10px;font-size:12px" onclick="loAll('s')">Substituir tudo</button> <button type="button" class="btn" style="padding:3px 10px;font-size:12px" onclick="loAll('m')">Mesclar tudo</button></div>${row("a","Aplicações","",dflt)}${row("c","Códigos","",dflt)}${row("i","Imagens","mesclar = só se o item não tiver foto","m")}${row("o","Observações","",dflt)}<div class="mu" style="margin-top:8px;font-size:12px">Depois você confere tudo numa prévia (novos, mesclados e itens com códigos que coincidem) antes de gravar.</div>`;
+ const h=`<b>Importar lote</b> (${n} itens)<div class="mu" style="margin:4px 0">Vale para itens que JÁ existem. Itens novos são criados completos.</div><div style="margin:6px 0"><button type="button" class="btn" style="padding:3px 10px;font-size:12px" onclick="loAll('s')">Substituir tudo</button> <button type="button" class="btn" style="padding:3px 10px;font-size:12px" onclick="loAll('m')">Mesclar tudo</button></div>${row("a","Aplicações","",dflt)}${row("c","Códigos","",dflt)}${row("i","Imagens","mesclar = soma as fotos do lote às que o item já tem","m")}${row("o","Observações","",dflt)}<div class="mu" style="margin-top:8px;font-size:12px">Depois você confere tudo numa prévia (novos, mesclados e itens com códigos que coincidem) antes de gravar.</div>`;
  if(!await askH(h))return null;
  const g=k=>(document.querySelector('input[name="lo_'+k+'"]:checked')||{}).value||"m";
  return{a:g("a"),c:g("c"),o:g("o"),i:g("i")}}
@@ -1318,8 +1331,8 @@ function loPA(r){if(!PC.has(r.k))PC.set(r.k,parse({d:String(r.it.descricao||"")}
 function loMk(it,id,via,op,pri){const t=String(it.titulo||"").trim(),ex=M.get(id);if(!ex)return null;const ds=String(it.descricao||"").trim(),o2=it.substituir===true&&!via?{a:"s",c:"s",o:"s"}:(via?{a:op.a=="s"?"m":op.a,c:op.c=="s"?"m":op.c,o:op.o=="s"?"m":op.o}:op),
  mg=mergeDesc(ex.d,ds,o2),cA=mergeDesc(ex.d,ds,{a:o2.a,c:"n",o:"n"})[1],cC=mergeDesc(ex.d,ds,{a:"n",c:o2.c,o:"n"})[1],cO=mergeDesc(ex.d,ds,{a:"n",c:"n",o:o2.o})[1],
  tnew=via?(pri=="new"&&t?t.replace(/^\s*~+\s*/,""):""):(o2.a=="s"&&t?t:""),tch=!!tnew&&tnew!=ex.t,hasI=(IMG.get(ik(ex))||[]).length,fl=(it.fotos||[]).length+(it.xf||[]).length,
- im=fl&&(op.i=="s"||(op.i=="m"&&!hasI))?op.i:null,tx=mg[1]||tch,w=[];
- if(tch)w.push("título");if(cA)w.push("aplicações");if(cC)w.push("códigos");if(cO)w.push("observações");if(im)w.push(im=="s"&&hasI?"fotos (substitui)":"fotos");
+ im=fl&&(op.i=="s"||op.i=="m")?op.i:null,tx=mg[1]||tch,w=[];
+ if(tch)w.push("título");if(cA)w.push("aplicações");if(cC)w.push("códigos");if(cO)w.push("observações");if(im)w.push(im=="s"&&hasI?"fotos (substitui)":im=="m"&&hasI?"fotos (soma às suas)":"fotos");
  if(tx||im)return{it,id,d:mg[0],ex,tx,im,t:tnew||ex.t,via:!!via,op,tag:(via?"JUNTA COM "+ex.r+": ":"ATUALIZA: ")+(w.join(", ")||"texto")};return null}
 function loRefresh(){const byRk=loByRk(),IDX=loIdx();TG.clear();
  LS.rows.forEach(r=>{const id=byRk.get(nk(r.it.referencia));
@@ -1474,13 +1487,13 @@ async function loApply(R,quiet){
  for(const it of todos){const a=ids.get(nk(it.referencia));if(!a)continue;for(const rr of(it.relacionados||[])){const b=byRk.get(nk(rr));if(!b||b==a){pend.push(it.referencia+" → "+rr);continue}await W(()=>db.doc("dir/"+k2(a,b)).set({a,b,del:false}));nr++;REC.rels.push([a,b])}}
  const as=await claude.use("assets"),jobs=[],mime=p=>/\.png$/i.test(p)?"image/png":/\.webp$/i.test(p)?"image/webp":"image/jpeg";
  const ij=[...novos.filter(it=>done.has(it.__r.k)).map(it=>({it,m:"m"})),...ups.filter(u=>u.im&&done.has(u.r.k)).map(u=>({it:u.it,m:u.im}))];
- for(const o of ij){const id=ids.get(nk(o.it.referencia));if(!id)continue;const rr0=M.get(id).r,k=ik(M.get(id)),old=IMG.get(k)||[];if(o.m=="m"&&old.length)continue;const zz=ZIPS.get(o.it.__l);const fl=(o.it.fotos||[]).map(p=>({p,e:zz&&zz.file(p)})).filter(q=>q.e).concat((o.it.xf||[]).map(x=>({p:x.p,e:{async:()=>x.b.arrayBuffer()}})));if(fl.length){REC.imgs.push({k,old:[...old]});jobs.push({k,ref:rr0,fl,old:o.m=="s"?old:[]})}}
+ for(const o of ij){const id=ids.get(nk(o.it.referencia));if(!id)continue;const rr0=M.get(id).r,k=ik(M.get(id)),old=IMG.get(k)||[];const zz=ZIPS.get(o.it.__l);const fl=(o.it.fotos||[]).map(p=>({p,e:zz&&zz.file(p)})).filter(q=>q.e).concat((o.it.xf||[]).map(x=>({p:x.p,e:{async:()=>x.b.arrayBuffer()}})));if(fl.length){REC.imgs.push({k,old:[...old]});jobs.push({k,ref:rr0,fl,old:o.m=="s"?old:[],keep:o.m=="m"?old:[]})}}
  let i=0,dn=0,okf=0;const badF=[];
  const HM=new Map(),UC=new Map(),IDH=new Map(),hsh=async ab=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-1",ab))].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(er){return""}};
  const upl=async(o,ref)=>{const ab=await o.e.async("arraybuffer"),h=await hsh(ab);let p=h&&HM.get(h);if(!p){p=(async()=>(await as.upload(await shrink(new Blob([ab],{type:mime(o.p)})),ref)).id)();if(h){HM.set(h,p);p.then(id=>IDH.set(id,h),()=>HM.delete(h))}}const id=await p;UC.set(id,(UC.get(id)||0)+1);return id};
  const wk=async()=>{while(i<jobs.length){const jb=jobs[i++],add=[];let bad=0;
   for(const o of jb.fl){try{add.push(await upl(o,jb.ref))}catch(er){bad++}}
-  if(bad){for(const x of add){if((UC.get(x)||1)<=1){HM.delete(IDH.get(x));try{await as.delete(x)}catch(er){}}else UC.set(x,UC.get(x)-1)}badF.push(jb.ref)}else if(add.length){if(await W(()=>db.doc("img/"+jb.k).set({ids:add}))){IMG.set(jb.k,add);okf+=add.length;for(const x of jb.old){if(add.includes(x)||[...IMG].some(([kk,v])=>kk!=jb.k&&v.includes(x)))continue;try{await as.delete(x)}catch(er){}}}}
+  if(bad){for(const x of add){if((UC.get(x)||1)<=1){HM.delete(IDH.get(x));try{await as.delete(x)}catch(er){}}else UC.set(x,UC.get(x)-1)}badF.push(jb.ref)}else if(add.length){const fin=[...(jb.keep||[]),...add];if(await W(()=>db.doc("img/"+jb.k).set({ids:fin}))){IMG.set(jb.k,fin);okf+=add.length;for(const x of jb.old){if(add.includes(x)||[...IMG].some(([kk,v])=>kk!=jb.k&&v.includes(x)))continue;try{await as.delete(x)}catch(er){}}}}
   dn++;toast("Enviando fotos: pasta "+dn+" de "+jobs.length+"…")}};
  if(jobs.length)await Promise.all([1,2,3,4,5,6,7,8].map(wk));
  LS.lotes.forEach(l=>l.items.forEach(it=>{const d=done.get(it.k);if(d){it.st=d[0];it.id=d[1]}}));

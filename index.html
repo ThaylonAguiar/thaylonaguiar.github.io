@@ -647,8 +647,9 @@ function xtSug(inp){const b=$("#xsg"),v=inp.value;if(!v.trim()||v.includes("-"))
  if(innerHeight-r.bottom<240){b.style.top="";b.style.bottom=(innerHeight-r.top+2)+"px";b.style.maxHeight=Math.max(120,r.top-12)+"px"}else{b.style.bottom="";b.style.top=(r.bottom+2)+"px";b.style.maxHeight=Math.min(300,innerHeight-r.bottom-12)+"px"}
  b.innerHTML=XTL.map((o,i)=>`<div class="sgi" onclick="xtPick(${i})"><span>${esc(o.n)}</span><span class="mu">${o.c}\u00d7</span></div>`).join("");b.style.display="block"}
 function xtPick(i){const o=XTL[i],e=$("#xt");if(!o||!e)return;e.value=o.n+"-";$("#xsg").style.display="none";e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(z){}}
+function titMont(t,d){const m=String(t).match(/^(.*?-)\s*$/);if(!m||/^\s*-?\s*$/.test(m[1]))return t;let ms=[];try{ms=[...new Set(parse({id:"",r:"",t:"",d:String(d||"")}).apps.map(a=>String(a.ma||"").trim().toUpperCase()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"))}catch(z){}return ms.length?m[1]+ms.join(" "):t}
 async function sv(id,act){
- const x={t:$("#xt").value.trim(),r:$("#xr").value.trim(),g:$("#xg").value||"SEM GRUPO",sg:$("#xg").value?$("#xs").value:"",e:$("#xe").value.trim(),d:expMot($("#xd").value),del:false},nw=fmode=="n";
+ const x={t:$("#xt").value.trim(),r:$("#xr").value.trim(),g:$("#xg").value||"SEM GRUPO",sg:$("#xg").value?$("#xs").value:"",e:$("#xe").value.trim(),d:expMot($("#xd").value),del:false},nw=fmode=="n";x.t=titMont(x.t,x.d);
  if(!x.t||!x.r)return toast("Informe t\u00edtulo e refer\u00eancia");
  const x0=M.get(id),wasOff=x0?isOff(x0):0,wasEst=x0&&(ov.off.get(id)||{}).est?1:0;if(!FOFF)x.t=x.t.replace(/^\s*~+\s*/,"");
  const dup=[...M.values()].filter(y=>y.id!=id&&rk(y.r)&&rk(y.r)==rk(x.r));

@@ -732,3 +732,6 @@ Itens novos são sempre criados completos.
 
 ## v200
 - **Editar item do lote (✏️): fotos.** O editor ganhou a área **Fotos**: mostra as fotos que o item já tem no lote, **Ctrl+V cola imagem** da área de transferência (pode colar várias), ou "escolher arquivos". Cada foto tem um ✕ para tirar antes de importar. As fotos coladas entram na importação junto com as do lote (e seguem a opção Imagens: mesclar soma, substituir troca).
+
+## v201
+- **Título automático com as montadoras.** No cadastro manual do item, se o título terminar em `-` sem nada depois (ex.: `INTERRUPTOR DE FREIO-`), ao salvar o app completa com as montadoras das aplicações da descrição, em ordem alfabética e separadas por espaço: `INTERRUPTOR DE FREIO-FORD RENAULT VW`. Se você já escreveu algo depois do `-`, nada muda. Se a descrição não tiver montadoras, o título fica como está.

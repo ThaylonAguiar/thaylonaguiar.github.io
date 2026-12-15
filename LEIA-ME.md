@@ -735,3 +735,6 @@ Itens novos são sempre criados completos.
 
 ## v201
 - **Título automático com as montadoras.** No cadastro manual do item, se o título terminar em `-` sem nada depois (ex.: `INTERRUPTOR DE FREIO-`), ao salvar o app completa com as montadoras das aplicações da descrição, em ordem alfabética e separadas por espaço: `INTERRUPTOR DE FREIO-FORD RENAULT VW`. Se você já escreveu algo depois do `-`, nada muda. Se a descrição não tiver montadoras, o título fica como está.
+
+## v202
+- **Assistente AI: linha de carro sem ano não bloqueia mais.** Quando o item do lote tinha o carro só como `#FUSCA` (sem ano), o app tratava qualquer linha da AI com ano para esse carro como "já tem" e não deixava marcar. Agora a linha da AI com ano **entra**, e a linha sem ano do mesmo carro é **substituída** pela linha com ano (as outras linhas sem ano continuam). Se a AI também não trouxer ano, continua "já tem".

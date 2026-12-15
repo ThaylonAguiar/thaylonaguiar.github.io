@@ -2011,7 +2011,7 @@ function merge(d,pairs){const L=d.split("\n"),r=cdRange(L),add=[],had=[];let ex=
  return{d:L.join("\n"),add,had}}
 /* aplicações: compara com o cadastro e monta as linhas #🤖MODELO MOTOR DE > ATE */
 const bk=s=>{const w=String(s).replace(/^🤖\s*/,"").trim().split(/\s+/),k=w.findIndex(z=>/^\d/.test(z));return cmpA((k>0?w.slice(0,k):w).join(" "))};
-function anApps(x,rows){const a=parse(x).apps,seen=new Set();return rows.slice().sort((p,q)=>(p.ct=="C"?0:1)-(q.ct=="C"?0:1)).map(r=>{const k=cmpA(r.mo),reg=a.filter(p=>bk(p.mo)==k),dup=(r.mt?reg.some(p=>cmpA(p.mo+" "+p.ob).includes(cmpA(r.mt))):reg.some(p=>(!r.de||p.de<=r.de)&&(p.at>=9999||(r.at&&p.at>=r.at))))||seen.has(k+"|"+cmpA(r.mt)+"|"+(r.mt?"":r.de+"-"+r.at));seen.add(k+"|"+cmpA(r.mt)+"|"+(r.mt?"":r.de+"-"+r.at));
+function anApps(x,rows){const a=parse(x).apps,seen=new Set();return rows.slice().sort((p,q)=>(p.ct=="C"?0:1)-(q.ct=="C"?0:1)).map(r=>{const k=cmpA(r.mo),reg=a.filter(p=>bk(p.mo)==k),dup=(r.mt?reg.some(p=>cmpA(p.mo+" "+p.ob).includes(cmpA(r.mt))):reg.some(p=>!((r.de||r.at)&&!p.de&&p.at>=9999)&&(!r.de||p.de<=r.de)&&(p.at>=9999||(r.at&&p.at>=r.at))))||seen.has(k+"|"+cmpA(r.mt)+"|"+(r.mt?"":r.de+"-"+r.at));seen.add(k+"|"+cmpA(r.mt)+"|"+(r.mt?"":r.de+"-"+r.at));
   const o={ma:reg.length?reg[0].ma:r.ma,mo:r.mo,mt:r.mt,de:r.de,at:r.at,ct:r.ct,fn:r.fn,info:r.info||"",known:reg.length>0,dup};if(!o.de&&!o.at&&reg.length){const q=reg.find(p=>p.de||p.at<9999)||null;if(q){o.de=q.de;o.at=q.at>=9999?0:q.at;o.inh=1}}return o})}
 const gtin=s=>{if(!/^(\d{8}|\d{12,14})$/.test(s))return false;const d=s.split("").map(Number),c=d.pop();let t=0;d.reverse().forEach((v,i)=>{t+=v*(i%2?1:3)});return(10-t%10)%10==c};
 function anEans(x,b){const a=parse(x),ex=new Set(a.eans.map(e=>e[1])),brs=new Set(a.cods.map(c=>nb(c[0]))),cs=new Set(),seen=new Set();a.cods.forEach(c=>String(c[1]).split(/[,;\/|]/).forEach(z=>{if(nc(z))cs.add(nc(z))}));b.pairs.forEach(p=>{brs.add(p[0]);p[1].forEach(z=>cs.add(z))});
@@ -2023,7 +2023,8 @@ function insEans(d,rows){const L=d.split("\n"),ls=rows.map(r=>r.cd+": "+r.n);let
  return L.join("\n")}
 const aLine=r=>"#"+BOT+r.mo+(r.mt?" "+r.mt:"")+" "+(r.de||"XXXX")+" > "+(r.at||"XXXX");
 function insApps(d,rows){const L=d.split("\n"),by=new Map();rows.forEach(r=>{(by.get(r.ma)||by.set(r.ma,[]).get(r.ma)).push(aLine(r))});
- by.forEach((ls,ma)=>{const R=cdRange(L),ze=R?R.h:L.length,hd=i=>/^[^#:]+:\s*$/.test(L[i].trim());let h=-1;for(let i=0;i<ze;i++)if(hd(i)&&nb(L[i].replace(/:\s*$/,""))==nb(ma)){h=i;break}
+ by.forEach((ls,ma)=>{const R=cdRange(L);let ze=R?R.h:L.length;const hd=i=>/^[^#:]+:\s*$/.test(L[i].trim());let h=-1;for(let i=0;i<ze;i++)if(hd(i)&&nb(L[i].replace(/:\s*$/,""))==nb(ma)){h=i;break}
+  {const yl=rows.filter(r=>r.ma==ma&&(r.de||r.at)&&!r.mt);if(yl.length&&h>=0){const ks=new Set(yl.map(r=>cmpA(r.mo))),del=[];for(let j=h+1;j<ze&&!hd(j);j++){const m=L[j].trim().match(/^#\s*(.+?)\s*$/);if(m&&!/\d{4}\s*>|X{4}\s*>|\?{4}\s*>/.test(m[1])&&ks.has(bk(m[1])))del.push(j)}del.reverse().forEach(j=>{L.splice(j,1);ze--;if(j<L.length&&!L[j].trim()&&(j==0||!L[j-1].trim())){L.splice(j,1);ze--}})}}
   if(h>=0){let e=h+1,last=h;for(let j=h+1;j<ze&&!hd(j);j++){if(L[j].trim())last=j;e=j+1}L.splice(last+1,0,...ls)}
   else{let k=ze;while(k>0&&!L[k-1].trim())k--;L.splice(k,0,"",ma+":",...ls)}});
  return L.join("\n")}

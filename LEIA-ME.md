@@ -738,3 +738,6 @@ Itens novos são sempre criados completos.
 
 ## v202
 - **Assistente AI: linha de carro sem ano não bloqueia mais.** Quando o item do lote tinha o carro só como `#FUSCA` (sem ano), o app tratava qualquer linha da AI com ano para esse carro como "já tem" e não deixava marcar. Agora a linha da AI com ano **entra**, e a linha sem ano do mesmo carro é **substituída** pela linha com ano (as outras linhas sem ano continuam). Se a AI também não trouxer ano, continua "já tem".
+
+## v203
+- **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.

@@ -968,7 +968,12 @@ var _rfq=0;function editingD(){const a=document.activeElement,dv=$("#dv");return
 /* ===== v128: motores separados por virgula viram uma linha por motor ===== */
 function expMot(d){if(typeof d!="string"||d.indexOf(",")<0)return d;
  const L=d.split("\n"),out=[],YR=/^(?:\d{4}|X{4}|\?{4})\s*>\s*(?:\d{4}|X+)(?:\s|$)/,EN=/^\d\.\d(?![\d])[A-Za-z0-9 .\/\-]*$/;
- for(let i=0;i<L.length;i++){const l=L[i],m=l.match(/^(\s*#\s*)(.*?)(\s+(?:\d{4}|X{4}|\?{4})\s*>\s*(?:\d{4}|X+).*)?$/);
+ const RY=/(?:\d{4}|X{4}|\?{4})\s*>\s*(?:\d{4}|X+)/;
+ for(let i=0;i<L.length;i++){const l=L[i],q=l.match(/^(\s*#\s*)(.+)$/);
+  if(q&&q[2].indexOf(",")>=0){const sg=q[2].split(/,\s*(?=\d\.\d[^,]*?(?:\d{4}|X{4}|\?{4})\s*>)/);
+   if(sg.length>1&&sg.every(z=>RY.test(z))){const ie=sg[0].search(/\d\.\d/);if(ie>0){const pre=sg[0].slice(0,ie).trim();
+    if(pre){out.push(q[1]+pre+" "+sg[0].slice(ie).trim());for(let k=1;k<sg.length;k++)out.push(q[1]+pre+" "+sg[k].trim());continue}}}}
+ const m=l.match(/^(\s*#\s*)(.*?)(\s+(?:\d{4}|X{4}|\?{4})\s*>\s*(?:\d{4}|X+).*)?$/);
   if(m&&m[2].indexOf(",")>=0){const mo=m[2],ie=mo.search(/\d\.\d/);
    if(ie>0){const pre=mo.slice(0,ie).trim(),sg=mo.slice(ie).split(/\s*,\s*/).map(z=>z.trim());
     if(pre&&sg.length>1&&sg.every(z=>EN.test(z))){const cont=[];while(i+1<L.length&&YR.test(L[i+1].trim())){cont.push(L[i+1]);i++}

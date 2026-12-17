@@ -1304,7 +1304,7 @@ function reviewLote(rows,z){return new Promise(res=>{let o=document.getElementBy
  (async()=>{for(const im of[...o.querySelectorAll("img[data-p]")]){if(o.style.display=="none")return;const p=im.dataset.p,e=p&&z.file(p);if(!e){im.style.visibility="hidden";continue}try{im.src=URL.createObjectURL(await e.async("blob"))}catch(er){}}})()})}
 /* ===== prévia do lote (v145): novos / mesclar / códigos que coincidem ===== */
 function loTk(t){return norm(String(t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"")).split("-")[0].replace(/\([^)]*\)/g,"").replace(/\s+/g," ").trim()}
-function loCodes(d){const a=parse({d:String(d||"")}),S=new Set();a.cods.forEach(c=>String(c[1]).split(/[,;|]/).forEach(v=>{const k=nk(v);if(k.length>=4)S.add(k)}));return{codes:S,eans:new Set(a.eans.map(e=>String(e[1]).replace(/\D/g,"")).filter(z=>z.length>=8)),cars:new Set(window.carPairs({d:String(d||"")}))}}
+function loCodes(d){const a=parse({d:String(d||"")}),S=new Set();a.cods.forEach(c=>String(c[1]).split(/[,;|]/).forEach(v=>{const k=nk(v);if(k.length>=4)S.add(k);else if(k.length>=2){const b=nk(c[0]);if(b)S.add(b+k)}}));return{codes:S,eans:new Set(a.eans.map(e=>String(e[1]).replace(/\D/g,"")).filter(z=>z.length>=8)),cars:new Set(window.carPairs({d:String(d||"")}))}}
 function loIdx(){const code=new Map(),ean=new Map(),tp=new Map(),info=new Map(),push=(m,k,id)=>{if(!m.has(k))m.set(k,[]);m.get(k).push(id)};
  M.forEach((x,id)=>{const o=loCodes(x.d),r=nk(x.r);if(r.length>=4)o.codes.add(r);o.tk=loTk(x.t);info.set(id,o);o.codes.forEach(c=>push(code,c,id));o.eans.forEach(c=>push(ean,c,id));push(tp,o.tk,id)});return{code,ean,tp,info}}
 const loStop=new Set(["DE","DO","DA","DOS","DAS","E","PARA","COM","EM","O","A"]);

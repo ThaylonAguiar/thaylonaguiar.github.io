@@ -741,3 +741,6 @@ Itens novos são sempre criados completos.
 
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
+
+## v204
+- **Prévia do lote: código curto da marca agora coincide.** Códigos com menos de 4 caracteres (como `3RHO: 415`) eram ignorados na comparação com o cadastro; só valiam códigos de 4+ caracteres. Por isso um item novo que já tinha o código 3RHO não ia para "Códigos coincidem", e itens Marflex acabavam ligados a outro item só porque o número de 4 dígitos (ex.: 7073) era igual ao código de uma peça qualquer. Agora códigos de 2 a 3 caracteres entram junto com a marca (`3RHO415`), então só coincidem com o mesmo código da mesma marca.

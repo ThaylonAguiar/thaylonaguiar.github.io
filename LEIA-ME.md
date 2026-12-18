@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v206 · Busca por MARCA + CÓDIGO
+Nos filtros de código, agora vale digitar a marca colada no código de qualquer marca cadastrada em CÓDIGOS,
+mesmo quando você cadastrou só o número. Ex.: `TSA: T010001` acha por `T010001` e por `TSAT010001`;
+`WEGA: AKX1919` acha por `AKX1919` e por `WEGAAKX1919`. Vale para cada código de uma lista separada por vírgula.
+
 ## v205 · Lote: botão direito no 🚫 = entra EM ESTOQUE
 Na lista do lote, clique com o botão direito no 🚫 (DESATIVADO) do item: ele fica amarelo
 ("DESATIVADO · 📦 EM ESTOQUE") e, ao importar, o item entra desativado e já marcado como em estoque.

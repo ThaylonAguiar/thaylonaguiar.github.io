@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v211 · Imagens na lista + menu de colunas
+O seletor de colunas virou um ícone que abre um menu: **[X] IMAGENS** (liga/desliga, fica salvo no aparelho) e, embaixo, 1 a 4 colunas.
+Com IMAGENS ligado, cada item com foto mostra até 3 miniaturas: em 1 coluna ficam na lateral do card; em 2–4 colunas, logo abaixo da etiqueta de grupo/subgrupo. Tocar na miniatura abre a foto grande (anterior/próxima, deslizar, ✕). O botão Voltar do celular fecha só a foto.
+
 ## v210 · Fotos sincronizadas entre aparelhos
 A lista de fotos de cada item já é compartilhada pelo Drive. Agora a cópia local acompanha: em Backup → FOTOS NESTE APARELHO, marque **Manter sincronizado automaticamente**. Ao abrir o app (e a cada mudança de dados) ele baixa as fotos novas, de qualquer aparelho, e apaga daqui as removidas. Sem a opção marcada, o botão do painel faz o mesmo sob demanda (baixa o que falta e limpa o que sobrou).
 

@@ -742,6 +742,14 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v208 · Etiquetas: tamanhos/fontes, salvar no sistema e imprimir direto
+Na tela de etiquetas há quatro botões novos (antes do cadeado):
+- 🖨 **Imprimir**: abre a impressão do navegador direto no app, sem baixar Word (P e M em carta paisagem, ou retrato no modo lista; G uma por página no tamanho configurado). Depois de imprimir, as etiquetas ficam salvas e trancadas nos itens, como no Word.
+- 🔖 **Salvar conjunto**: grava no sistema (Firestore, `cfg/etqs_NNNN`) o conjunto atual com textos, tamanhos e fotos, com nome.
+- 📁 **Etiquetas salvas**: lista os conjuntos; **Abrir** (carrega para editar) ou **Imprimir** direto, de qualquer aparelho.
+- ⚙ **Tamanhos e fontes**: largura/altura (cm) de P, M e G e fonte (pt) de cada linha (G também a definição). Salvo no sistema (`cfg/etqcfg`) e vale em todos os aparelhos. Afeta a prévia, a edição e a impressão no app; o download em Word continua com as medidas antigas.
+Na etiqueta criada direto no item, **Gerar Word** foi trocado por **Imprimir**, e há botão **Tamanhos**.
+
 ## v207 · Criar etiqueta direto no item
 No item, o botão agora é **🏷️ Criar etiqueta** (ou **✏️ Editar etiqueta** se já existe salva; **🔒 Etiqueta trancada** pede para destrancar).
 Ele abre direto a tela da etiqueta daquele item (tamanho P/M/G, linhas 1–3, prévia). **Salvar etiqueta** salva e tranca e volta ao item;

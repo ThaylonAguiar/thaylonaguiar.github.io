@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v213 · Mais opções no menu de colunas
+O menu do ícone de colunas ganhou: **GRUPOS / SUBGRUPOS** (mostra ou esconde a etiqueta de grupo), **ID** (mostra ou esconde o ID) e **TÍTULO GERAL** (só na lista: mostra o título no padrão TITULO-MONTADORA, ex.: `POLIA DO ALT-FIAT UNO(1.5 16V) 1993>1998` aparece como `POLIA DO ALT-FIAT`). O título salvo no item não muda. Grupos e ID começam ligados; tudo fica salvo no aparelho.
+
 ## v212 · Foto em tela cheia, fundo travado e modo etiqueta
 - Ao ver a foto ampliada (lista ou ficha do item), o fundo não rola mais (dedo, diagonal ou roda do mouse).
 - Clicar na foto abre **tela cheia**: pinça com dois dedos ou roda do mouse dá zoom no ponto; arrastar move quando ampliada; toque duplo (ou duplo clique) alterna zoom. ✕, Esc ou Voltar do celular fecham. Nesse modo não se troca de foto arrastando (há setas ‹ ›). Vale também para a foto da ficha do item.

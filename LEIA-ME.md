@@ -745,6 +745,8 @@ Itens novos são sempre criados completos.
 ## v211 · Imagens na lista + menu de colunas
 O seletor de colunas virou um ícone que abre um menu: **[X] IMAGENS** (liga/desliga, fica salvo no aparelho) e, embaixo, 1 a 4 colunas.
 Com IMAGENS ligado, cada item com foto mostra até 3 miniaturas: em 1 coluna ficam na lateral do card; em 2–4 colunas, logo abaixo da etiqueta de grupo/subgrupo. Tocar na miniatura abre a foto grande (anterior/próxima, deslizar, ✕). O botão Voltar do celular fecha só a foto.
+A importação de lote agora avisa quando as fotos de um item mesclado não puderam ser somadas (zip do lote não guardado no navegador), em vez de só mostrar "Fotos enviadas: 0".
+
 
 ## v210 · Fotos sincronizadas entre aparelhos
 A lista de fotos de cada item já é compartilhada pelo Drive. Agora a cópia local acompanha: em Backup → FOTOS NESTE APARELHO, marque **Manter sincronizado automaticamente**. Ao abrir o app (e a cada mudança de dados) ele baixa as fotos novas, de qualquer aparelho, e apaga daqui as removidas. Sem a opção marcada, o botão do painel faz o mesmo sob demanda (baixa o que falta e limpa o que sobrou).

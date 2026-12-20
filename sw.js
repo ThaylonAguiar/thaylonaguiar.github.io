@@ -1,5 +1,5 @@
 /* Service worker: guarda o app para abrir offline e serve as fotos (/_blob/ID) vindas do Drive. */
-const V="v206";
+const V="v207";
 self.addEventListener("message", e => { if (e.data === "ver" && e.source) e.source.postMessage({ ver: V }); });
 const SHELL = ["./", "index.html", "drive.js", "jszip.min.js", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png","caladea-r.ttf","caladea-b.ttf"];
 

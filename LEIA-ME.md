@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v207 · Criar etiqueta direto no item
+No item, o botão agora é **🏷️ Criar etiqueta** (ou **✏️ Editar etiqueta** se já existe salva; **🔒 Etiqueta trancada** pede para destrancar).
+Ele abre direto a tela da etiqueta daquele item (tamanho P/M/G, linhas 1–3, prévia). **Salvar etiqueta** salva e tranca e volta ao item;
+**Gerar Word** gera só a etiqueta desse item; **Fechar** volta ao item. A fila de etiquetas selecionadas não é alterada.
+
 ## v206 · Busca por MARCA + CÓDIGO
 Nos filtros de código, agora vale digitar a marca colada no código de qualquer marca cadastrada em CÓDIGOS,
 mesmo quando você cadastrou só o número. Ex.: `TSA: T010001` acha por `T010001` e por `TSAT010001`;

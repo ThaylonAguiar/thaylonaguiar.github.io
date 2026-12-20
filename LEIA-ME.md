@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v212 · Foto em tela cheia, fundo travado e modo etiqueta
+- Ao ver a foto ampliada (lista ou ficha do item), o fundo não rola mais (dedo, diagonal ou roda do mouse).
+- Clicar na foto abre **tela cheia**: pinça com dois dedos ou roda do mouse dá zoom no ponto; arrastar move quando ampliada; toque duplo (ou duplo clique) alterna zoom. ✕, Esc ou Voltar do celular fecham. Nesse modo não se troca de foto arrastando (há setas ‹ ›). Vale também para a foto da ficha do item.
+- Botão de etiqueta (ícone de tag): um clique **liga/desliga o modo etiqueta**; só nesse modo aparece a caixa "etiqueta" nos itens. Com o modo ligado, botão direito (ou segurar): SELECIONAR TODOS (até 300 da lista filtrada), GERAR ETIQUETAS, LIMPAR ETIQUETAS.
+
 ## v211 · Imagens na lista + menu de colunas
 O seletor de colunas virou um ícone que abre um menu: **[X] IMAGENS** (liga/desliga, fica salvo no aparelho) e, embaixo, 1 a 4 colunas.
 Com IMAGENS ligado, cada item com foto mostra até 3 miniaturas: em 1 coluna ficam na lateral do card; em 2–4 colunas, logo abaixo da etiqueta de grupo/subgrupo. Tocar na miniatura abre a foto grande (anterior/próxima, deslizar, ✕). O botão Voltar do celular fecha só a foto.

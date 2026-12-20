@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v209 · Backup → FOTOS NESTE APARELHO
+Novo botão em Backup. Mostra quantas fotos já estão no aparelho, o espaço usado e se a proteção contra limpeza automática está ativa.
+**Baixar as N fotos que faltam** traz todas do Drive para o aparelho (4 por vez, barra no rodapé com pausar/cancelar) e pede ao navegador para não apagar a cópia. Depois disso as fotos abrem na hora, até sem internet. Repita o passo de vez em quando para as fotos novas.
+
 ## v208 · Etiquetas: tamanhos/fontes, salvar no sistema e imprimir direto
 Na tela de etiquetas há quatro botões novos (antes do cadeado):
 - 🖨 **Imprimir**: abre a impressão do navegador direto no app, sem baixar Word (P e M em carta paisagem, ou retrato no modo lista; G uma por página no tamanho configurado). Depois de imprimir, as etiquetas ficam salvas e trancadas nos itens, como no Word.

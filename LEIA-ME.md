@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v229 · Pesquisa na internet em janela pequena (PC) — EXPERIMENTAL
+- Todas as pesquisas do Google (título, código, imagens) abrem, no **PC**, numa janelinha ao lado do app (560 px, canto direito da tela), reaproveitada a cada nova busca. No celular continua abrindo aba normal.
+- Para voltar ao comportamento anterior: reverter para a v228 (commit 1dc9775).
+
 ## v228 · Códigos: botões 🔎 e 🌐 por linha
 - Na tabela de **Códigos** da ficha, o clique duplo para pesquisar saiu (o clique simples continua copiando o código). No lugar, cada linha tem à direita dois botões: 🔎 pesquisa **marca + 1º código** na internet e 🌐 busca **imagens** (título + marca + 1º código). Mesmos ícones dos botões da foto do item.
 - O 🔧 de Códigos agora abre mesmo quando o cabeçalho CÓDIGOS: tem espaço invisível na frente ou acento "solto"; se o formato for fora do padrão, avisa para ajustar em Editar item (antes dizia para usar o +).

@@ -975,7 +975,7 @@ function cdCell(el){const tr=el.parentNode,li=tr.dataset.li,x=M.get(cur);if(!x||
  const th=tr.children[0],td=tr.children[1],br=th.dataset.o,vl=td.dataset.o,isB=el===th;
  inl(el,isB?br:vl,async v=>{const L=x.d.split("\n"),cr=/\r$/.test(L[+li]||"")?"\r":"";L[+li]=(isB?v.trim().toUpperCase():br)+": "+(isB?vl:v.trim().toUpperCase())+cr;if(await itemSave(cur,{d:L.join("\n")},"Código editado"))reopen(cur)})}
 var _ct;
-function webT(img){const x=M.get(cur);if(!x)return;const q=String(x.t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"").replace(/-/g," ").replace(/\s+/g," ").trim();window.open("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q),"_blank","noopener")}
+function webT(img){const x=M.get(cur);if(!x)return;const q=String(x.t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"").replace(/-/g," ").replace(/\s+/g," ").trim();webGo("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q))}
 function helpOpen(){vShow(`<button class="btn xcl" title="Fechar" onclick="$('#tv').style.display='none'">✕</button><div class="ghp"><h2>Avisos e guia do padrão</h2>
 <h3>Caracteres especiais</h3>
 <table style="width:100%;font-size:13px;table-layout:fixed"><colgroup><col style="width:66px"><col></colgroup><tr><td><b>#</b></td><td>Linha de aplicação: <code>#CARRO 1.0 8V   2010 > 2015</code>. Carro, motor e válvulas, depois os anos.</td></tr>
@@ -1195,10 +1195,18 @@ function scRec(id,btn){if(SCREC)return;const d=SCD.find(z=>z.id==id);SCREC=id;bt
  window.addEventListener("keydown",fn,true)}
 function itNav(d){const R=listRows().rows,F=[];R.forEach(r=>{if(r.fam)(r.ms||[]).forEach(m=>F.push(m.id));else F.push(r.id)});const i=F.indexOf(cur);if(i<0)return;const j=i+d;if(j<0||j>=F.length)return toast(d>0?"Último item da lista.":"Primeiro item da lista.");openItem(F[j]);try{$("#dv").scrollTop=0}catch(e){}}
 function cpTxt(t){t=String(t||"").trim();if(!t)return;const ok=()=>toast("Copiado: "+t),fb=()=>{try{const e=document.createElement("textarea");e.value=t;e.style.cssText="position:fixed;opacity:0";document.body.appendChild(e);e.select();document.execCommand("copy");e.remove();ok()}catch(x){toast("N\u00e3o foi poss\u00edvel copiar.")}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
-function webK(a){const r=a.closest("tr"),br=String(r.children[0].dataset.o||"").trim(),q=[br,a.dataset.c].filter(Boolean).join(" ");window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener")}
-function webCK(b){const r=b.closest("tr"),br=String(r.children[0].dataset.o||"").trim(),v=String(r.children[1].dataset.o||"").split(/[,;]/)[0].replace(/\s*[(\[].*$/,"").trim(),q=[br,v].filter(Boolean).join(" ");if(q)window.open("https://www.google.com/search?q="+encodeURIComponent(q),"_blank","noopener")}
-function webC(b,img){const x=M.get(cur);if(!x)return;const r=b.closest("tr"),br=r.children[0].dataset.o||"",v=String(r.children[1].dataset.o||"").split(/[,;]/)[0].trim(),t=String(x.t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"").split("-")[0].trim(),q=[t,br,v].filter(Boolean).join(" ").replace(/\s+/g," ");window.open("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q),"_blank","noopener")}
-function webQ(id,img){const x=M.get(id);if(!x)return;const t=String(x.t||"").replace(/^~\s*/,"");const pre=t.split("-")[0].trim();const m=String(x.d||"").match(/C[ÓO]DIGOS:\s*\n([^:\n]+):/);let br=m?m[1].trim():"";if(!br){const a=t.split("-")[1]||"";br=a.trim().split(/\s+/)[0]||""}const q=[pre,br,x.r].filter(Boolean).join(" ").replace(/\s+/g," ");window.open("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q),"_blank","noopener")}
+/* v229: no PC a pesquisa abre numa janela pequena ao lado do app (reaproveitada); no celular, aba normal */
+var WSW=null;
+function webGo(u){let pc=false;try{pc=matchMedia("(pointer:fine)").matches&&innerWidth>=900}catch(e){}
+ if(!pc){window.open(u,"_blank","noopener");return}
+ try{if(WSW&&!WSW.closed){WSW.location.href=u;WSW.focus();return}}catch(e){WSW=null}
+ const w=560,h=Math.min((screen.availHeight||800)-80,860),l=(screen.availLeft||0)+(screen.availWidth||1200)-w-10,tp=(screen.availTop||0)+40;
+ try{WSW=window.open(u,"buscaCat","popup=yes,width="+w+",height="+h+",left="+l+",top="+tp)}catch(e){WSW=null}
+ if(!WSW)window.open(u,"_blank","noopener");else try{WSW.focus()}catch(e){}}
+function webK(a){const r=a.closest("tr"),br=String(r.children[0].dataset.o||"").trim(),q=[br,a.dataset.c].filter(Boolean).join(" ");webGo("https://www.google.com/search?q="+encodeURIComponent(q))}
+function webCK(b){const r=b.closest("tr"),br=String(r.children[0].dataset.o||"").trim(),v=String(r.children[1].dataset.o||"").split(/[,;]/)[0].replace(/\s*[(\[].*$/,"").trim(),q=[br,v].filter(Boolean).join(" ");if(q)webGo("https://www.google.com/search?q="+encodeURIComponent(q))}
+function webC(b,img){const x=M.get(cur);if(!x)return;const r=b.closest("tr"),br=r.children[0].dataset.o||"",v=String(r.children[1].dataset.o||"").split(/[,;]/)[0].trim(),t=String(x.t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"").split("-")[0].trim(),q=[t,br,v].filter(Boolean).join(" ").replace(/\s+/g," ");webGo("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q))}
+function webQ(id,img){const x=M.get(id);if(!x)return;const t=String(x.t||"").replace(/^~\s*/,"");const pre=t.split("-")[0].trim();const m=String(x.d||"").match(/C[ÓO]DIGOS:\s*\n([^:\n]+):/);let br=m?m[1].trim():"";if(!br){const a=t.split("-")[1]||"";br=a.trim().split(/\s+/)[0]||""}const q=[pre,br,x.r].filter(Boolean).join(" ").replace(/\s+/g," ");webGo("https://www.google.com/search?"+(img?"tbm=isch&":"")+"q="+encodeURIComponent(q))}
 
 function _wrap(c,t,w){const out=[];let l="";for(const p of String(t||"").split(" ")){const n=l?l+" "+p:p;if(c.measureText(n).width>w&&l){out.push(l);l=p}else l=n}if(l)out.push(l);return out.length?out:[""]}
 function _img(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}

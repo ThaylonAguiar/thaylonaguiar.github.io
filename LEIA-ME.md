@@ -742,6 +742,12 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v224 · Menu, sugestão de marcas nos códigos, setas e tabelas recolhíveis
+- **Menu Produtos:** "Grupos" virou "Grupos e Subgrupos"; "Guia / avisos" saiu (o guia continua dentro de Cadastrar item, no ❗).
+- **Ficha do item › Códigos › campo de filtro:** ao digitar uma marca aparece uma lista com as marcas cadastradas em ordem A–Z (as que começam com o que você digitou primeiro). Mostra 5 por vez, com rolagem; ↑ ↓ escolhem, Enter seleciona, Esc fecha.
+- **Atalhos da ficha:** ↑ / ↓ passam para o item anterior / próximo da busca; ← / → trocam a foto. (Dá para mudar em Extras › Atalhos; novos atalhos "Próxima foto" e "Foto anterior".)
+- **Tabela de aplicações e Códigos:** setinha ▾/▸ à esquerda do título esconde/mostra a tabela (lembra a escolha). Ao editar ou adicionar, ela abre sozinha.
+
 ## v223 · Ajuste da tela Marcas
 - A lista de Marcas fica sempre em ordem A–Z (sem seletor de ordem) e o campo de busca ocupa a largura toda. Mesmo ajuste na busca da Lixeira (o botão "Esvaziar lixeira" ficou numa linha própria).
 

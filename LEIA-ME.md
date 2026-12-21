@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v221 · Lixeira, Excluir em ícone e ✕ na foto
+- **Excluir** virou o ícone 🗑 no canto superior direito da ficha do item (o botão de baixo saiu).
+- **Lixeira** (Extras › Produtos): todo item excluído (também ao mesclar com "Excluir") vai para lá com título, aplicações, códigos, fotos e relacionados. Dá para **Restaurar**, **Apagar de vez** ou **Esvaziar**. Depois de 30 dias o app apaga sozinho (fotos do Drive inclusas) na próxima vez que o dono abrir o app. O ID de um item excluído não é reaproveitado por itens novos.
+- **Fotos:** removi as miniaturas ao lado da foto. Botões com texto: 📎 Adicionar fotos, 🌐 Buscar imagens na internet (mais Pesquisar, Compartilhar e Salvar PDF). Apagar foto agora é o ✕ vermelho no canto da imagem: clique + confirmar, ou **segurar 5 segundos** apaga sem perguntar (o ✕ vai enchendo).
+
 ## v220 · Ficha do item: fotos, cópia de códigos e relacionados
 - **Fotos:** no PC, foto grande à esquerda e, à direita, miniaturas de todas as fotos (clique troca) + botões em ícone: 📎 adicionar, 🌐 buscar imagens, 🗑 remover; ‹ › viram setas sobre a foto. No celular tudo empilha. Removidos: a dica de busca e o botão 🖼 do topo.
 - **Cópia:** clicar na referência copia a referência; clicar num código de CÓDIGOS copia o código; **clique duplo** no código pesquisa na internet (como antes era o clique simples).

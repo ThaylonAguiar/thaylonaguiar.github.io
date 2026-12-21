@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v231 · Posição do botão girar
+- O botão ⟳ ficou no canto inferior **esquerdo** da foto e o contador "1 / 3" voltou para o canto inferior direito.
+
 ## v230 · Girar foto (salva)
 - Botão ⟳ no canto inferior direito da foto na ficha do item: gira a foto **90° no sentido horário** e **salva girada** (gera um novo arquivo no Drive, troca na mesma posição da lista e apaga o antigo, se nenhum outro item usa). Vale em todos os aparelhos. O contador "1 / 3" foi para o canto inferior esquerdo.
 - Só o dono vê o botão. Cada toque gira mais 90° (a foto é regravada em JPEG, então evite girar muitas vezes à toa).

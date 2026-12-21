@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v227 · Sugestão de título com 5 itens e botões reordenados
+- **Campo Título:** a lista de sugestões mostra 5 itens por vez, com rolagem (igual às marcas).
+- **Botões da barra de pesquisa:** o botão de colunas saiu do topo e foi para a linha de baixo. Ordem: LIMPAR · TÍTULO OU REFERÊNCIA · OLHO · TÍTULO GERAL/DETALHADO · GRUPOS DE ITENS · ETIQUETAS · COLUNAS.
+
 ## v226 · Sugestão de marcas só por prefixo
 - A lista de sugestão de marcas (campo Código do topo e filtro de códigos da ficha) mostra apenas marcas que **começam** com o que foi digitado, em ordem alfabética (NY → só NYTRON).
 

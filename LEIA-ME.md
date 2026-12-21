@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v217 · Novo layout do cadastro/edição de item
+- Linha 1: Título · Grupo · Subgrupo. Linha 2: Referência · Endereço · Imagens (as fotos coladas/escolhidas aparecem ali). Depois Descrição e Vincular produtos.
+- O ID gerado fica ao lado do título da janela. No canto superior direito: 📎 escolher imagens do computador, 📋 colar tabela do distribuidor, 💡 sugestões (todas / sem montadora-código-EAN / sem carros / nenhuma), além dos botões que já existiam.
+- Grupo e Subgrupo agora são campos de digitar, com a lista filtrando enquanto você digita (sem acento, maiúscula ou minúscula tanto faz). Enter escolhe o primeiro da lista; escolher o grupo já abre a lista de subgrupos; escolher só um subgrupo preenche o grupo dele. Título, Grupo e Subgrupo têm ✕ para apagar. Grupo/subgrupo que não existe fica em vermelho e o salvar avisa (grupos novos continuam em "gerenciar grupos e subgrupos").
+
 ## v216 · Ordem: ativos, em estoque, desativados
 A lista agora ordena em três blocos: primeiro os itens ativos, depois os 📦 EM ESTOQUE e por último os desativados (antes estoque e desativados ficavam misturados). Vale na ordem por título e na ordem por referência.
 

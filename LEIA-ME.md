@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v219 · Atalhos (Extras → Atalhos)
+Nova tela com todos os atalhos de teclado do app: dá para trocar a tecla (clique na tecla e aperte a nova), desativar (desmarcar) ou restaurar. A configuração fica salva (e sincroniza entre aparelhos). Todo atalho novo é registrado em `SCD` no index.html e já aparece na tela.
+Atalhos atuais: **F1** importação de lote (em qualquer tela); **F2** orçamento (na lista); na ficha do item: **F1** criar/editar etiqueta, **F2** desativar/ativar (item desativado: **segurar F2** vira EM ESTOQUE), **←/→** item anterior/próximo.
+
 ## v218 · Grupos: botão ⚙ ao lado de GRUPO, ✕ no topo e mesclar grupos
 - No cadastro/edição do item, "gerenciar grupos e subgrupos" virou o botão ⚙ ao lado da palavra Grupo.
 - Na tela Grupos e subgrupos, o Fechar de baixo virou ✕ no canto superior direito.

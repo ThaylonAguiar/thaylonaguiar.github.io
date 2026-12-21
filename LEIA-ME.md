@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v223 · Ajuste da tela Marcas
+- A lista de Marcas fica sempre em ordem A–Z (sem seletor de ordem) e o campo de busca ocupa a largura toda. Mesmo ajuste na busca da Lixeira (o botão "Esvaziar lixeira" ficou numa linha própria).
+
 ## v222 · Marcas (renomear/mesclar) e sugestões de marca por tipo de peça
 - **Cadastro, campo de códigos:** ao digitar a marca, as sugestões que já têm cadastro no **mesmo subgrupo** do item (ou no mesmo grupo, se o subgrupo ainda não tem itens) aparecem primeiro com borda e selo verde `✓ N×` (quantos itens). Ex.: Pastilhas → "N" → NAKATA em primeiro; Sensor de temperatura → "N" → NTK em primeiro. Quem começa com a letra digitada vem antes de quem só contém. As demais seguem pela contagem geral.
 - **Extras › Produtos › Marcas:** lista as marcas dos CÓDIGOS (itens, códigos, outras grafias). ✎ Renomear vale em todos os itens; marque 2 ou mais e "Mesclar" para unir: os códigos são somados sem repetir (MTE: 4012 + MTE-THOMPSON: 4012 → MTE: 4012; MTE: 4015 + MTE-THOMPSON: MTE5012 → MTE: 4015, MTE5012). Renomear para uma marca que já existe também mescla. Mostra exemplos antes de salvar e cada item ganha uma versão no histórico ("Marca alterada em lote"). Só mexe no bloco CÓDIGOS (EAN e aplicações não mudam).

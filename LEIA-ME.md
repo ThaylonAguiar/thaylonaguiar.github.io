@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v218 · Grupos: botão ⚙ ao lado de GRUPO, ✕ no topo e mesclar grupos
+- No cadastro/edição do item, "gerenciar grupos e subgrupos" virou o botão ⚙ ao lado da palavra Grupo.
+- Na tela Grupos e subgrupos, o Fechar de baixo virou ✕ no canto superior direito.
+- Novo link **mesclar em outro grupo** em cada grupo: escolhe o grupo de destino (já vem marcado o de mesmo nome sem acento, ex.: INJEÇÃO ELETRONICA → INJEÇÃO ELETRÔNICA). Os itens e subgrupos vão para o destino (subgrupos de mesmo nome se juntam, mantendo o nome do destino) e o grupo antigo é removido. O nome do grupo de destino é preservado.
+
 ## v217 · Novo layout do cadastro/edição de item
 - Linha 1: Título · Grupo · Subgrupo. Linha 2: Referência · Endereço · Imagens (as fotos coladas/escolhidas aparecem ali). Depois Descrição e Vincular produtos.
 - O ID gerado fica ao lado do título da janela. No canto superior direito: 📎 escolher imagens do computador, 📋 colar tabela do distribuidor, 💡 sugestões (todas / sem montadora-código-EAN / sem carros / nenhuma), além dos botões que já existiam.

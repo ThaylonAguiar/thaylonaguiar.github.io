@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v215 · Miniaturas tentam de novo
+Se uma miniatura falhar ao carregar (por exemplo, a foto ainda não estava no aparelho e o login do Google não tinha terminado), o app tenta de novo até 4 vezes antes de esconder.
+
 ## v214 · Título geral na ficha + setas entre itens
 - Com TÍTULO GERAL ligado, o título no topo da ficha do item também aparece no padrão geral (o título salvo e o formulário de edição não mudam).
 - Com a ficha do item aberta (PC), as setas ← e → do teclado vão para o item anterior/próximo da lista atual (respeita busca e filtros). Não age enquanto você digita, edita aplicações/códigos ou tem foto/outra janela aberta.

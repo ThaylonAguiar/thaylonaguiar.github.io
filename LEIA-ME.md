@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v233 · Título comprido não desloca mais a tela do item
+- No celular, títulos com palavras longas sem espaço (ex.: "FIAT/FORD/GM/KIA/TOYOTA") alargavam a janela do item e a tela ficava deslocada para a esquerda (cortando o início do título e do "Ref"). Agora o título quebra a linha em qualquer ponto e os botões do topo mantêm o tamanho.
+
 ## v232 · Posição do contador e do botão girar
 - O contador "1 / 3" ficou no canto superior **esquerdo** da foto e o botão ⟳ de girar no canto inferior **direito**.
 

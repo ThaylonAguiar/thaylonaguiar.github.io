@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v232 · Posição do contador e do botão girar
+- O contador "1 / 3" ficou no canto superior **esquerdo** da foto e o botão ⟳ de girar no canto inferior **direito**.
+
 ## v231 · Posição do botão girar
 - O botão ⟳ ficou no canto inferior **esquerdo** da foto e o contador "1 / 3" voltou para o canto inferior direito.
 

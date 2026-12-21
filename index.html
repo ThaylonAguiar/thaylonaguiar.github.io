@@ -1155,6 +1155,7 @@ function splitCod(d){const m=String(d||"").match(/^[ \t]*C[ÓO]DIGOS?(?:[ \t:][^
 function carText(x){const a=parse(x).apps;return norm(x.t+" "+(a.length?a.map(p=>p.ma+" "+p.mo+" "+p.ob).join(" "):splitCod(x.d)[0].split(/\r?\n/).filter(l=>!/^[^#:]{1,40}:\s*\S/.test(l)).join(" ")))}
 const cpt=s=>norm(s).replace(/[^A-Z0-9]/g,"");
 function codeKeys(x){const k=new Set(),r=cpt(x.r);if(r)k.add(r);parse(x).cods.forEach(c=>{const l=cpt(c[0]+c[1]);if(l)k.add(l);const bk=cpt(c[0]);String(c[1]).split(/[,;:\/|]/).forEach(s=>{const z=cpt(s);if(z){k.add(z);if(bk)k.add(bk+z)}})});return[...k]}
+function offR(x){return isOff(x)?((ov.off.get(x.id)||{}).est?1:2):0}
 function filt(){
  const i=($("#fi").value||"").trim().replace(/^0+/,""),t=normT($("#ft").value),g=$("#fg").value,sg=$("#fs").value,q=norm($("#fd").value).replace(/#/g,"").trim(),kc=norm($("#fk").value).replace(/[^A-Z0-9]/g,""),y=+$("#fy").value||0,ke=($("#fe").value||"").replace(/\D/g,""),qc=cmpA(q),tk=q.split(/\s+/).filter(Boolean).map(cmpA),rowM=F=>F.some(f=>f.includes(qc))?2:rowLoose(F,tk);
  return[...M.values()].filter(x=>{x._ls=false;
@@ -1167,9 +1168,9 @@ function filt(){
     let b=0;a.forEach(p=>{b=Math.max(b,!q?2:rowM([cmpA(p.ma),cmpA(p.mo),cmpA(p.ob)]))});if(!b)return false;if(b==1)x._ls=true}
    else{if(!x._nf){const ap=parse(x).apps;x._nf=[cmpA(x.t)];x._rc=[];x._ar=[];if(ap.length)ap.forEach(p=>{x._ar.push([cmpA(p.ma),cmpA(p.mo),cmpA(p.ob)]);let b=p.mo.split(/\s+/),k=b.findIndex(w=>/^\d/.test(w));b=(k>0?b.slice(0,k):b).join(" ");(p.ob.match(/\+[^,)\]]+/g)||[]).forEach(t=>{x._rc.push([cmpA(p.ma),cmpA(b),cmpA(t.slice(1))])})});else splitCod(x.d)[0].split(/\r?\n/).filter(l=>!/^[^#:]{1,40}:\s*\S/.test(l)).forEach(l=>x._nf.push(cmpA(l)))}
     let b=0;for(const F of(x._ar.length?x._ar.concat(x._rc):[x._nf])){b=Math.max(b,rowM(F));if(b==2)break}if(!b)return false;if(b==1)x._ls=true}}
-  return true}).sort((a,b)=>(isOff(a)-isOff(b))||a.t.replace(/^[~@]+/,"").localeCompare(b.t.replace(/^[~@]+/,"")))}
+  return true}).sort((a,b)=>(offR(a)-offR(b))||a.t.replace(/^[~@]+/,"").localeCompare(b.t.replace(/^[~@]+/,"")))}
 var RF=0;try{RF=localStorage.getItem("rf")=="1"?1:0}catch(e){}
-var _f0=filt;filt=function(){const L=_f0.apply(this,arguments);if(RF)L.sort((a,b)=>(isOff(a)-isOff(b))||String(a.r||"~").localeCompare(String(b.r||"~"),"pt",{numeric:true,sensitivity:"base"}));return L};
+var _f0=filt;filt=function(){const L=_f0.apply(this,arguments);if(RF)L.sort((a,b)=>(offR(a)-offR(b))||String(a.r||"~").localeCompare(String(b.r||"~"),"pt",{numeric:true,sensitivity:"base"}));return L};
 var SOFF=0;try{const _s=localStorage.getItem("soff");SOFF=_s=="1"?1:_s=="2"?2:_s=="3"?3:0}catch(e){}
 var _f1=filt;filt=function(){const L=_f1.apply(this,arguments);return SOFF==2?L.filter(x=>isOff(x)):SOFF?L:L.filter(x=>!isOff(x)||!!(ov.off.get(x.id)||{}).est)};
 function eyeUI(){const b=$("#beye");if(b){b.classList.toggle("on",SOFF==1);b.classList.toggle("eg",SOFF==2);b.classList.toggle("enw",SOFF==3)}}
@@ -1190,7 +1191,7 @@ function listRows(){const L=filt();if(!FGRP||!FAMS.size)return{rows:L,nf:0};
   if(txt&&!oth&&!TSEL){ok=(!ft||normT(f.name).includes(ft))&&(!fi||norm(f.ref).includes(fi)||norm(f.name).includes(fi))}
   if(ok){fr.push({fam:true,id:f.id,t:f.name,r:f.ref,ms:ms.map(i=>M.get(i)),_kx:ms.some(i=>(M.get(i)||{})._kx)});ms.forEach(i=>hide.add(i))}});
  const k=x=>x.t.replace(/^[~@]+/,""),rows=L.filter(x=>!hide.has(x.id)).concat(fr);
- rows.sort((a,b)=>((b._kx?1:0)-(a._kx?1:0))||((a.fam?0:isOff(a)?1:0)-(b.fam?0:isOff(b)?1:0))||(RF?String(a.r||"~").localeCompare(String(b.r||"~"),"pt",{numeric:true,sensitivity:"base"}):k(a).localeCompare(k(b),"pt",{numeric:true,sensitivity:"base"})));
+ rows.sort((a,b)=>((b._kx?1:0)-(a._kx?1:0))||((a.fam?0:offR(a))-(b.fam?0:offR(b)))||(RF?String(a.r||"~").localeCompare(String(b.r||"~"),"pt",{numeric:true,sensitivity:"base"}):k(a).localeCompare(k(b),"pt",{numeric:true,sensitivity:"base"})));
  return{rows,nf:fr.length}}
 function togFe(id){FEXP.has(id)?FEXP.delete(id):FEXP.add(id);render()}
 function togFam(){FGRP=FGRP?0:1;try{localStorage.setItem("fgrp",FGRP)}catch(e){}shown=60;render();return false}

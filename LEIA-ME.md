@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v226 · Sugestão de marcas só por prefixo
+- A lista de sugestão de marcas (campo Código do topo e filtro de códigos da ficha) mostra apenas marcas que **começam** com o que foi digitado, em ordem alfabética (NY → só NYTRON).
+
 ## v225 · Marcas no campo "Código" da pesquisa e opções de campos da pesquisa
 - **Campo "Código" do topo:** ao digitar uma letra aparece a lista de marcas cadastradas (A–Z, 5 por vez com rolagem; ↑ ↓ escolhem, Enter seleciona, Esc fecha) e a lista já filtra pela marca escolhida. (Continua também no filtro de códigos dentro da ficha.)
 - **Menu das colunas:** novas opções "PESQUISAR POR GRUPO E SUBGRUPO" e "PESQUISAR POR EAN" mostram/escondem esses campos na barra de pesquisa (ao esconder, o filtro do campo é limpo; a escolha fica salva).

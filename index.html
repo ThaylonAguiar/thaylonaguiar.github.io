@@ -1105,7 +1105,7 @@ async function mkDo(sel,tgt){if(vRo())return;tgt=String(tgt||"").trim().toUpperC
 var BSID="fcd";
 function bSug(id){id=id||"fcd";BSID=id;const i=$("#"+id),b=$("#bsg");if(!i||!b)return;const tk=id=="fk"?String(i.value).trim():String(i.value).split(/[\s,;]+/).pop(),k=s=>norm(s).replace(/[^A-Z0-9]/g,""),q=k(tk);
  if(!q||document.activeElement!==i){b.style.display="none";return}
- const CO=new Intl.Collator("pt"),pre=[],inc=[];fVoc().br.forEach(e=>{const n=k(e.n);if(n.startsWith(q))pre.push(e);else if(q.length>=2&&n.includes(q))inc.push(e)});
+ const CO=new Intl.Collator("pt"),pre=[],inc=[];fVoc().br.forEach(e=>{if(k(e.n).startsWith(q))pre.push(e)});
  const out=pre.sort((a,c)=>CO.compare(a.n,c.n)).concat(inc.sort((a,c)=>CO.compare(a.n,c.n))).slice(0,60);if(!out.length){b.style.display="none";return}
  const r=i.getBoundingClientRect();b.style.left=Math.max(4,Math.min(r.left,innerWidth-250))+"px";b.style.width=Math.max(r.width,240)+"px";b.style.maxHeight="216px";
  if(innerHeight-r.bottom<236){b.style.top="";b.style.bottom=(innerHeight-r.top+2)+"px"}else{b.style.bottom="";b.style.top=(r.bottom+2)+"px"}

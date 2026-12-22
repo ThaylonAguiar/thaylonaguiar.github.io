@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v239 · Correção: fotos sumiram / versão voltou a v200
+- Nas versões v235 a v238 o arquivo `sw.js` (que serve as fotos e controla a atualização do app) foi gravado vazio por engano. Sintomas: fotos quebradas e versão antiga no cabeçalho. Restaurado. Depois de atualizar, se ainda aparecer a versão antiga, use Extras › "Atualizar app" (ou feche e abra o app duas vezes).
+
 ## v238 · Voltar todas as etiquetas de P/M/G para ITENS
 - Ao lado do lápis de cada categoria (P., M., G.) aparece o botão ↶ que devolve todas as etiquetas daquela categoria para ITENS de uma vez. Só aparece se a categoria tiver etiquetas. As trancadas ficam onde estão (destranque antes).
 

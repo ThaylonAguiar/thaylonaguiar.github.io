@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v237 · Etiqueta M nova (10 x 7 cm)
+- Etiqueta **M**: primeira linha (MARCA: código) centralizada em cima, com uma linha divisória; embaixo, o texto (carros etc.) à esquerda e a **imagem à direita**. Tamanho padrão 10 x 7 cm. Se você já tinha salvo outro tamanho em Etiquetas › Tamanhos, ajuste lá para 10 e 7. Vale para a prévia e para imprimir no app (o Word continua com o modelo antigo).
+
 ## v236 · Impressão pelo celular
 - O Android abre a prévia em retrato e encolhe as etiquetas (2 colunas de 11,4 cm não cabem em 21 cm). Aviso novo no celular: escolher orientação **Paisagem** e escala 100% na tela de impressão. Se quiser imprimir em retrato, use o modo lista (1 coluna).
 

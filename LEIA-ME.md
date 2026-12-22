@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v235 · Dica do botão de etiqueta e aviso de escala
+- Com o **modo etiqueta ligado**, segurar o dedo no botão de etiqueta abre só o menu (selecionar todos / gerar / limpar). A mensagem explicativa do botão só aparece com o modo desligado.
+- Ao imprimir etiquetas pelo app, aparece o lembrete: na janela de impressão deixar a escala em 100%. O app gera as medidas exatas configuradas (testado: P = 11,4 × 2,7 cm); se sair menor, é o "ajustar à página" / escala da impressão.
+
 ## v234 · Caixa alta automática
 - No Cadastrar/Editar item, **Título, Referência, Endereço e Descrição** saem em MAIÚSCULAS (grupo e subgrupo ficam como estão, para casar com os já cadastrados). Também: "Descrição técnica / aplicações" (cadastro e edição do item), "Códigos" (adicionar/editar) e "Tabela de aplicações" (editar) agora convertem tudo o que é digitado ou colado para MAIÚSCULAS. No celular o teclado já abre em maiúsculas.
 

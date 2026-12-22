@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v236 · Impressão pelo celular
+- O Android abre a prévia em retrato e encolhe as etiquetas (2 colunas de 11,4 cm não cabem em 21 cm). Aviso novo no celular: escolher orientação **Paisagem** e escala 100% na tela de impressão. Se quiser imprimir em retrato, use o modo lista (1 coluna).
+
 ## v235 · Dica do botão de etiqueta e aviso de escala
 - Com o **modo etiqueta ligado**, segurar o dedo no botão de etiqueta abre só o menu (selecionar todos / gerar / limpar). A mensagem explicativa do botão só aparece com o modo desligado.
 - Ao imprimir etiquetas pelo app, aparece o lembrete: na janela de impressão deixar a escala em 100%. O app gera as medidas exatas configuradas (testado: P = 11,4 × 2,7 cm); se sair menor, é o "ajustar à página" / escala da impressão.

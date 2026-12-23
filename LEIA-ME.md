@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v241 · Tela de etiquetas abre sem itens marcados
+- Dá para abrir a tela de Etiquetas mesmo sem marcar nenhum item, para configurar tamanhos, imprimir ou abrir etiquetas salvas.
+
 ## v240 · Etiqueta P com o texto mais para cima
 - Na etiqueta pequena (P) o texto agora começa no topo da etiqueta (como no modelo do Word), em vez de ficar centralizado na vertical. Vale para a prévia e para imprimir no app.
 

@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v246 · Botão da câmera no campo Imagens do cadastro
+- No Cadastrar item (só no celular), o botão **📷 Tirar foto** fica dentro do campo Imagens, na mesma linha do anexo 📎. Saiu da barra de cima.
+
 ## v245 · Câmera e recorte de fotos
 - **Celular:** botão 📷 **Tirar foto** (na ficha do item e no Cadastrar item) abre a câmera direto. A foto tirada abre no editor de recorte.
 - **Recorte:** arraste os cantos/bordas ou mova a área; proporções Livre, 1:1, 4:3, 3:4, 16:9, 9:16 e Original, com grade de terços. Botões: Usar recorte / Foto inteira / Cancelar. Ao escolher **uma** foto da galeria o editor também abre (várias de uma vez entram direto).

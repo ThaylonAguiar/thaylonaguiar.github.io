@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v244 · Item DESCONHECIDO (sem referência)
+- Ao salvar um item **sem referência**, o app pergunta se é um item DESCONHECIDO (sem conhecimento técnico). Se confirmar, salva com a referência **DESCONHECIDO** e uma marca amarela **?** na lista e no cabeçalho do item. Vários itens podem ter a referência DESCONHECIDO (não avisa de duplicado). As fotos ficam por ID, então não são compartilhadas entre eles. Quando descobrir a referência, é só editar o item e a marca ? some.
+
 ## v243 · Mover a foto de posição
 - No canto inferior esquerdo da foto grande do item há duas setas (← →) para mudar a posição da foto: esquerda leva a foto uma posição para trás (2/4 → 1/4), direita para frente (2/4 → 3/4). A ordem fica salva no Drive e vale em todos os aparelhos. Só aparece com 2 ou mais fotos e para o dono (não no modo visitante).
 

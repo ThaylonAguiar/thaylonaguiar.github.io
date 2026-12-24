@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v245 · Câmera e recorte de fotos
+- **Celular:** botão 📷 **Tirar foto** (na ficha do item e no Cadastrar item) abre a câmera direto. A foto tirada abre no editor de recorte.
+- **Recorte:** arraste os cantos/bordas ou mova a área; proporções Livre, 1:1, 4:3, 3:4, 16:9, 9:16 e Original, com grade de terços. Botões: Usar recorte / Foto inteira / Cancelar. Ao escolher **uma** foto da galeria o editor também abre (várias de uma vez entram direto).
+- **Fotos já salvas:** botão ✂ ao lado de girar, no canto inferior direito da foto, recorta e salva no lugar da original.
+
 ## v244 · Item DESCONHECIDO (sem referência)
 - Ao salvar um item **sem referência**, o app pergunta se é um item DESCONHECIDO (sem conhecimento técnico). Se confirmar, salva com a referência **DESCONHECIDO** e uma marca amarela **?** na lista e no cabeçalho do item. Vários itens podem ter a referência DESCONHECIDO (não avisa de duplicado). As fotos ficam por ID, então não são compartilhadas entre eles. Quando descobrir a referência, é só editar o item e a marca ? some.
 

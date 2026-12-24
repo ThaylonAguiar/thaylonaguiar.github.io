@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v243 · Mover a foto de posição
+- No canto inferior esquerdo da foto grande do item há duas setas (← →) para mudar a posição da foto: esquerda leva a foto uma posição para trás (2/4 → 1/4), direita para frente (2/4 → 3/4). A ordem fica salva no Drive e vale em todos os aparelhos. Só aparece com 2 ou mais fotos e para o dono (não no modo visitante).
+
 ## v242 · Aplicações sem motor definido
 - Linhas de aplicação com vários modelos separados por vírgula e **sem motor/cilindrada** (ex.: `#F1000, F11000, F13000, F14000 XXXX > XXXX MOTOR MWM 04/06 CILINDROS`) agora viram uma aplicação por modelo (4 linhas), mantendo anos e observação. Números soltos herdam o nome do anterior (`CARGO 1215, 1415` → CARGO 1215 e CARGO 1415). Linhas com a palavra MOTOR na parte dos modelos continuam como estavam.
 

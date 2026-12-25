@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v248 · Atalho REF e título com no máximo 3 montadoras
+- **REF:** nos campos de códigos/descrição, ao digitar `REF` como código de uma marca (ex.: `INDISA: REF`), o app troca sozinho pela **referência do item** (ao digitar vírgula, espaço ou Enter, ou depois de uma pausa de 0,7 s). Só vale quando REF é a palavra inteira depois de `MARCA:` ou de uma vírgula (um código como REF123 não é trocado se você continuar digitando sem pausar).
+- **Título automático** (título terminado em `-`): no máximo **3 montadoras**. Prioridade: FIAT, GM, VW, FORD, RENAULT, CITROEN, PEUGEOT, HYUNDAI, HONDA, TOYOTA, JEEP; se faltarem, completa com as outras em ordem alfabética. As escolhidas aparecem em ordem alfabética.
+
 ## v247 · Tabela do distribuidor: equivalências coladas sem o título
 - A tela "Tabela do distribuidor" agora entende a tabela de **equivalência** colada sozinha ou sem a palavra EQUIVALÊNCIA: reconhece o cabeçalho FABRICANTES/ITEM e lê as linhas em pares **marca / código** (com linhas em branco no meio). Se a marca vem seguida de "ORIGINAL" (3ª linha), o código entra em ORIGINAL. Código solto após um par fica com a mesma marca.
 

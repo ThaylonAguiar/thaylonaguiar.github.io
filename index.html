@@ -1916,7 +1916,7 @@ function yrs(de,at){return(de||"XXXX")+" > "+(at||"XXXX")}
 function mergeR(rs){rs=rs.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const o=[];rs.forEach(r=>{const p=o[o.length-1],pa=p&&(p[1]||9999);if(p&&r[0]<=pa+1){p[1]=(!p[1]||!r[1])?0:Math.max(p[1],r[1])}else o.push([r[0],r[1]])});return o}
 function motName(s){let t=norm(s).replace(/^[\s\-–]+/,"").replace(/\s+/g," ").trim();if(!t)return"";const w=t.split(" ");const h=w.length/2;if(w.length%2==0&&w.slice(0,h).join(" ")==w.slice(h).join(" "))t=w.slice(0,h).join(" ");const v=t.split(" ");const o=[];v.forEach(z=>{if(!o.includes(z))o.push(z)});return o.join(" ")}
 window.tdBuild=function(txt,x){const fl=[],K=known(),L=String(txt||"").replace(/\r/g,"").split("\n").map(l=>l.trim()).filter(Boolean);
- let iq=L.findIndex(l=>/^EQUIVAL[ÊE]NCIAS?\b/i.test(norm(l)));const A=(iq<0?L:L.slice(0,iq)).filter(l=>!/^APLICA[ÇC][ÃA]O\s+COMPLETA/i.test(norm(l))),Q=iq<0?[]:L.slice(iq+1);
+ let iq=L.findIndex(l=>/^EQUIVAL[ÊE]NCIAS?\b/i.test(norm(l)));if(iq<0)iq=L.findIndex(l=>/^(FABRICANTES?|MARCAS?|ITEM)$/i.test(norm(l)));const soEq=iq<0&&L.length&&!L.some(l=>l.includes("|"));const A=(soEq?[]:iq<0?L:L.slice(0,iq)).filter(l=>!/^APLICA[ÇC][ÃA]O\s+COMPLETA/i.test(norm(l))),Q=soEq?L:iq<0?[]:L.slice(iq+1);
  const G=new Map();let ok=0,bad=0;const yr=new Date().getFullYear();
  A.forEach(l=>{const P=l.split("|").map(z=>z.trim());const my=l.match(/\bDe\s+(\d{4})(?:\s+A\s+(\d{4}))?/i);if(P.length<3||!my||!P[0]){bad++;fl.push("Linha não entendida (ignorada): "+l.slice(0,90));return}
   let de=+my[1],at=my[2]?+my[2]:0;if(at&&at<de){fl.push("Ano final menor que o inicial (ignorada): "+l.slice(0,90));bad++;return}
@@ -1941,7 +1941,11 @@ window.tdBuild=function(txt,x){const fl=[],K=known(),L=String(txt||"").replace(/
  // equivalências
  const Qs=Q.filter(l=>!/^(FABRICANTES?|ITEM|C[ÓO]DIGO)$/i.test(norm(l)));const pr=[];
  if(Qs.some(l=>l.includes("\t")))Qs.forEach(l=>{const p=l.split("\t").map(z=>z.trim()).filter(Boolean);if(p.length>=2)pr.push([p[0],p.slice(1).join(" ")]);else fl.push("Equivalência não entendida: "+l)});
- else{if(Qs.length%2)fl.push("Equivalência com número ímpar de linhas: confira os pares marca/código.");for(let i=0;i+1<Qs.length;i+=2)pr.push([Qs[i],Qs[i+1]])}
+ else{const isC=l=>/\d/.test(l)&&/^[A-Za-z0-9][A-Za-z0-9.\-\/]*$/.test(l.trim()),TAG=/^(ORIGINAL( OEM)?|OEM)$/;let kb=new Set();try{kb=new Set([...fVoc().br.keys()].map(nb2))}catch(e){}
+  let i=0;while(i<Qs.length){const a=Qs[i],b=Qs[i+1];
+   if(b!==undefined&&isC(b)&&(!isC(a)||kb.has(nb2(a)))){pr.push([a,b]);i+=2;if(i<Qs.length&&TAG.test(norm(Qs[i]))&&(Qs[i+1]===undefined||!isC(Qs[i+1]))){pr[pr.length-1][0]="ORIGINAL";i++}}
+   else if(isC(a)&&pr.length){pr.push([pr[pr.length-1][0],a]);i++}
+   else{fl.push("Equivalência não entendida (ignorada): "+a.slice(0,60));i++}}}
  const C=new Map();pr.forEach(([b,c])=>{let br=norm(b).replace(/\s+/g," ").trim();if(/ORIGINAL|\bOEM\b/.test(br))br="ORIGINAL";const ex=x&&parse(x).cods.find(q=>nb2(q[0])==nb2(br));if(ex)br=ex[0].trim();const cc=c.replace(/[^A-Za-z0-9]/g,"").toUpperCase();if(!cc)return;if(/\s/.test(c.trim()))fl.push("Código com espaço juntado (confira): "+br+": "+c);if(!C.has(br))C.set(br,[]);if(!C.get(br).includes(cc))C.get(br).push(cc)});
  const cod=[...C.keys()].sort((a,b)=>a.localeCompare(b,"pt")).map(b=>b+": "+C.get(b).join(", "));
  const parts=[];blocks.forEach(b=>parts.push(b));

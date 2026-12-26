@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v250 · Navegar pelos itens mantém a ordem ao desativar
+- Com a ficha de um item aberta, as setas ↑ ↓ (item anterior/próximo) agora seguem a ordem da lista **de quando você abriu a ficha**, mesmo que você desative/ative itens no caminho. Antes, desativar um item o mandava para o fim da lista e a navegação pulava para outro lugar (do 04 voltava para o 10). A ordem só é refeita quando você abre um item pela lista de novo.
+
 ## v249 · Ativar item desliga o "em estoque fixo"
 - No Cadastrar item, ao tocar em ✅ (ativar o item) com o modo **em estoque fixo** ligado, o modo fixo é desligado automaticamente. Antes, o próximo cadastro voltava a entrar desativado + em estoque.
 

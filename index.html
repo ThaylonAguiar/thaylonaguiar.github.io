@@ -1127,7 +1127,7 @@ function secSv(){try{localStorage.setItem("secc",JSON.stringify(SECC))}catch(e){
 function secTog(k){SECC[k]=SECC[k]?0:1;secSv();secApply()}
 function secShow(k){if(SECC[k]){SECC[k]=0;secSv();secApply()}}
 function secApply(){const m={ap:["apw"],cd:["cda","cdw"]};for(const k in m)m[k].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=SECC[k]?"none":""});document.querySelectorAll(".sct").forEach(b=>{const k=b.dataset.k;b.textContent=SECC[k]?"\u25b8":"\u25be";b.title=(SECC[k]?"Mostrar":"Esconder")+" a tabela"})}
-var _oi2=openItem;openItem=function(){const r=_oi2.apply(this,arguments);secApply();return r};
+var _oi2=openItem;openItem=function(id){if(!NAVK&&!(id===cur&&$("#dv").style.display=="block"))NAVF=null;const r=_oi2.apply(this,arguments);secApply();return r};
 
 /* v230: girar a foto 90\u00b0 no sentido hor\u00e1rio e salvar (gera novo arquivo no Drive e troca na lista) */
 var RTB=0;
@@ -1214,7 +1214,8 @@ function scRec(id,btn){if(SCREC)return;const d=SCD.find(z=>z.id==id);SCREC=id;bt
   if(o){toast("Essa tecla j\u00e1 \u00e9 usada por \u201c"+o.n+"\u201d nesta mesma tela. Escolha outra.");scDraw();return}
   const c=Object.assign({},scCfg());c[id]=Object.assign({},c[id],{k});scSave(c)};
  window.addEventListener("keydown",fn,true)}
-function itNav(d){const R=listRows().rows,F=[];R.forEach(r=>{if(r.fam)(r.ms||[]).forEach(m=>F.push(m.id));else F.push(r.id)});const i=F.indexOf(cur);if(i<0)return;const j=i+d;if(j<0||j>=F.length)return toast(d>0?"Último item da lista.":"Primeiro item da lista.");openItem(F[j]);try{$("#dv").scrollTop=0}catch(e){}}
+var NAVF=null,NAVK=0;
+function itNav(d){if(!NAVF||NAVF.indexOf(cur)<0){const R=listRows().rows,F=[];R.forEach(r=>{if(r.fam)(r.ms||[]).forEach(m=>F.push(m.id));else F.push(r.id)});NAVF=F}const F=NAVF,i=F.indexOf(cur);if(i<0)return;let j=i+d;while(j>=0&&j<F.length&&!M.has(F[j]))j+=d;if(j<0||j>=F.length)return toast(d>0?"\u00daltimo item da lista.":"Primeiro item da lista.");NAVK=1;try{openItem(F[j])}finally{NAVK=0}try{$("#dv").scrollTop=0}catch(e){}}
 function cpTxt(t){t=String(t||"").trim();if(!t)return;const ok=()=>toast("Copiado: "+t),fb=()=>{try{const e=document.createElement("textarea");e.value=t;e.style.cssText="position:fixed;opacity:0";document.body.appendChild(e);e.select();document.execCommand("copy");e.remove();ok()}catch(x){toast("N\u00e3o foi poss\u00edvel copiar.")}};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}}
 /* v229: no PC a pesquisa abre numa janela pequena ao lado do app (reaproveitada); no celular, aba normal */
 var WSW=null;

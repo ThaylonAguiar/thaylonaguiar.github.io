@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v253 · Etiqueta P com foto: linha 1 inteira no topo
+- Na etiqueta P com foto, a linha 1 (marca: código) agora ocupa a largura toda, no topo e centralizada. A foto fica **abaixo dela, sempre colada à direita**, e as linhas 2 e 3 ficam ao lado esquerdo. Sem foto, a P continua como antes. A largura da foto acompanha a altura que sobra na etiqueta.
+
 ## v252 · Prévia dentro das configurações, foto também na etiqueta P
 - A **prévia de teste** saiu do topo e agora fica dentro de **Tamanhos e fontes das etiquetas** (engrenagem), no fim da tela. Ela acompanha o que você digita nos tamanhos e fontes, mesmo antes de salvar. P, M e G, linhas e imagem de teste como na v251 (padrão AH253102).
 - **Foto na etiqueta P:** a P agora aceita imagem, à direita do texto, com altura proporcional à etiqueta. Por padrão a P não tem foto; M e G continuam começando com a primeira foto.

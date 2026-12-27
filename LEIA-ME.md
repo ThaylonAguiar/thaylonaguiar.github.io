@@ -742,6 +742,13 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v251 · Prévia de etiqueta por categoria, foto opcional e botões em ícones
+- **Prévia de teste** (ícone do olho, no topo da edição manual e na barra da tela de etiquetas): escolha P, M ou G, digite as linhas (G tem também a Definição) e veja a etiqueta pronta, usando os tamanhos e fontes da engrenagem. O que você digita fica guardado neste aparelho. Mostra quantas linhas cada texto ocupa e avisa quando o texto não cabe.
+- **Imagem de teste:** por padrão é a do item AH253102 (ATUADOR DE EMBREAGEM). Dá para trocar buscando no catálogo por código ou título (só itens com foto), escolher outra foto do item, ou "Sem foto". "Voltar ao padrão" restaura a AH253102. Se o item AH253102 não existir no catálogo, o app avisa.
+- **Foto opcional** nas etiquetas M e G: botão "Sem foto" ao lado das miniaturas (edição manual e lista de etiquetas). Fica salva na etiqueta e nos conjuntos salvos; antes o app sempre voltava a colocar a primeira foto.
+- **Prévia da edição manual** agora é igual à impressão: mostra a foto e o layout real das etiquetas M e G (antes não aparecia a imagem).
+- **Botões da edição manual:** anterior e próxima viram setas, salvar/concluir vira ícone de disquete, preencher automático vira robô. Saem "Trancar etiqueta" (a etiqueta já fica trancada ao sair) e "Prévia do Word".
+
 ## v250 · Navegar pelos itens mantém a ordem ao desativar
 - Com a ficha de um item aberta, as setas ↑ ↓ (item anterior/próximo) agora seguem a ordem da lista **de quando você abriu a ficha**, mesmo que você desative/ative itens no caminho. Antes, desativar um item o mandava para o fim da lista e a navegação pulava para outro lugar (do 04 voltava para o 10). A ordem só é refeita quando você abre um item pela lista de novo.
 

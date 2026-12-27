@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v254 · @ vira espaço entre linhas da etiqueta
+- Nas linhas 2 e 3 da etiqueta (edição manual e prévia de teste), o **@** vira uma quebra com um espaço em branco, útil para separar grupos de motores. Ex.: `ELANTRA, I30 *(1.8 16V) - 2012 > 2013* @` deixa uma folga antes da linha 3. O @ não aparece na etiqueta impressa. No Word vira uma quebra de linha.
+
 ## v253 · Etiqueta P com foto: linha 1 inteira no topo
 - Na etiqueta P com foto, a linha 1 (marca: código) agora ocupa a largura toda, no topo e centralizada. A foto fica **abaixo dela, sempre colada à direita**, e as linhas 2 e 3 ficam ao lado esquerdo. Sem foto, a P continua como antes. A largura da foto acompanha a altura que sobra na etiqueta.
 

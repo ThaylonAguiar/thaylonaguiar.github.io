@@ -742,6 +742,9 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v255 · Girar foto no sentido anti-horário
+- Na foto grande do item, novo botão de **girar 90° no sentido anti-horário**, ao lado do de girar no horário (ordem no canto: recortar, anti-horário, horário). A foto também fica salva girada. Só aparece no modo de edição, como os outros.
+
 ## v254 · @ vira espaço entre linhas da etiqueta
 - Nas linhas 2 e 3 da etiqueta (edição manual e prévia de teste), o **@** vira uma quebra com um espaço em branco, útil para separar grupos de motores. Ex.: `ELANTRA, I30 *(1.8 16V) - 2012 > 2013* @` deixa uma folga antes da linha 3. O @ não aparece na etiqueta impressa. No Word vira uma quebra de linha.
 

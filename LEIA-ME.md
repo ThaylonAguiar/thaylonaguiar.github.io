@@ -742,6 +742,11 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v258 · Tabela de bateria: modelos (checks), ativar/desativar e garantia
+- **Checks de modelo** no cadastro: CAIXA ALTA, CAIXA LARGA, CIVIC, FIT e EFB (pode marcar mais de um). Aparecem depois da marca (`HELIAR - CIVIC`) e ficam no **fim da lista da marca**, na ordem CAIXA ALTA, CAIXA LARGA, CIVIC, FIT, EFB; as sem modelo vêm primeiro, por amperagem. Ao adicionar, os checks voltam todos desmarcados.
+- **Ativar/desativar** cada bateria (botão 🚫/✅ na linha). Desativada fica apagada na tela e **não sai na impressão**.
+- Na **impressão** a coluna GARANTIA agora fica antes dos valores (MARCA, AMPERAGEM, GARANTIA, À VISTA, 2 PARCELAS, 3X OU 4X).
+
 ## v257 · TABELA DE BATERIA
 - Novo botão **TABELA DE BATERIA** (ícone de bateria) no menu **Produtos**. Duas abas: **1ª LINHA** e **2ª LINHA**.
 - Cada bateria tem: marca, amperagem (Ah), valor à vista, 2 parcelas, 3x ou 4x e garantia em meses (valores em R$, digitados como o total de cada forma de pagamento). Dá para editar (lápis) e excluir (lixeira).

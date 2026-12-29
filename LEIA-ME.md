@@ -742,6 +742,14 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v257 · TABELA DE BATERIA
+- Novo botão **TABELA DE BATERIA** (ícone de bateria) no menu **Produtos**. Duas abas: **1ª LINHA** e **2ª LINHA**.
+- Cada bateria tem: marca, amperagem (Ah), valor à vista, 2 parcelas, 3x ou 4x e garantia em meses (valores em R$, digitados como o total de cada forma de pagamento). Dá para editar (lápis) e excluir (lixeira).
+- A lista fica sempre em **ordem alfabética de marca** e, dentro de cada marca, da **menor para a maior amperagem** (KF 6AH, KF 7AH, KF 60AH). Uma linha mais grossa separa as marcas.
+- Campo **Observações** no fim de cada aba (valor sem a sucata, garantia com o fabricante etc.), salvo sozinho.
+- Ícones de imprimir no topo: **uma aba** ou **as duas (1ª+2ª, uma por página)**, em **A4 paisagem**. A impressão leva título, data, tabela e observações.
+- Os dados ficam salvos no Drive junto com as outras configurações (e entram no backup). Visitantes só consultam e imprimem.
+
 ## v256 · Botão voltar do celular e "marcar todos" só com ativos
 - **Voltar no celular:** ao abrir um item, entrar num item vinculado e usar o botão voltar do celular, o primeiro voltar leva ao item anterior e o segundo fecha a ficha e volta para a lista (antes o segundo voltar saía do app). Corrigido para qualquer tela que continue aberta depois de um voltar.
 - **Etiquetas, marcar todos:** agora marca só itens **ativos**. Desativados e desativados em estoque ficam de fora (o aviso diz quantos). Continua dando para marcar um desativado à mão. Limite de 300 mantido, contado só entre os ativos.

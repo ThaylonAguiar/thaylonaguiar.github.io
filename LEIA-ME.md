@@ -742,6 +742,10 @@ Itens novos são sempre criados completos.
 ## v203
 - **Vários motores com anos diferentes na mesma linha.** Agora vale `#C3 1.4 8V 2003 > 2012, 1.5 12V 2017 > 2023, 1.6 16V 2003 > 2012` (vírgula antes de cada novo motor). Ao salvar, cada motor vira a sua linha com o seu período; combustível/extras escritos depois dos anos ficam com aquele motor. O formato antigo (`#CLIO 1.0 8V, 1.6 16V 1999 > 2006`) continua igual.
 
+## v256 · Botão voltar do celular e "marcar todos" só com ativos
+- **Voltar no celular:** ao abrir um item, entrar num item vinculado e usar o botão voltar do celular, o primeiro voltar leva ao item anterior e o segundo fecha a ficha e volta para a lista (antes o segundo voltar saía do app). Corrigido para qualquer tela que continue aberta depois de um voltar.
+- **Etiquetas, marcar todos:** agora marca só itens **ativos**. Desativados e desativados em estoque ficam de fora (o aviso diz quantos). Continua dando para marcar um desativado à mão. Limite de 300 mantido, contado só entre os ativos.
+
 ## v255 · Girar foto no sentido anti-horário
 - Na foto grande do item, novo botão de **girar 90° no sentido anti-horário**, ao lado do de girar no horário (ordem no canto: recortar, anti-horário, horário). A foto também fica salva girada. Só aparece no modo de edição, como os outros.
 

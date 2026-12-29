@@ -258,7 +258,7 @@ let SEL=new Set(),LB=[];
 function tg(id,on){on?SEL.add(id):SEL.delete(id);$("#nsel").textContent=SEL.size}
 var ETQM=false;
 function etqMode(){ETQM=!ETQM;const a=$("#mkall");if(a)a.classList.toggle("on",ETQM);render();toast(ETQM?"Modo etiqueta ligado: marque os itens. Botão direito (ou segurar) neste botão: selecionar todos, gerar ou limpar.":"Modo etiqueta desligado.")}
-function markAll(){const L=filt().slice(0,300);L.forEach(x=>SEL.add(x.id));$("#nsel").textContent=SEL.size;render();toast(L.length+" item(ns) marcado(s)"+(filt().length>300?" (limite de 300)":"")+".")}
+function markAll(){const A=filt(),B=A.filter(x=>!isOff(x)),L=B.slice(0,300),ex=A.length-B.length;L.forEach(x=>SEL.add(x.id));$("#nsel").textContent=SEL.size;render();toast(L.length+" item(ns) ativo(s) marcado(s)"+(B.length>300?" (limite de 300)":"")+(ex?"; "+ex+" desativado(s)/em estoque ficaram de fora":"")+".")}
 function labelOfOld(x){const a=parse(x);let br="";const rf=norm(x.r).replace(/[^A-Z0-9]/g,"");
  a.cods.forEach(c=>{if(!br&&c[1].split(/[,;|]\s*/).some(v=>norm(v).replace(/[^A-Z0-9]/g,"")==rf))br=c[0]});
  const ms=[...new Set(a.apps.flatMap(p=>p.ma.split("/").map(s=>s.trim())).filter(Boolean))],base=new Set(),mot=new Set();let de=9999,at=0;
@@ -1582,7 +1582,7 @@ async function impMig(f){if(!f)return;$("#mf").value="";let j;try{j=JSON.parse(a
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["style"],subtree:true});
  addEventListener("popstate",()=>{if(ign>0){ign--;if(!ign)sync();return}const top=stack[stack.length-1];if(!top)return;
   if(top.id=="fv"||top.id=="cf"){try{history.pushState({ov:top.id},"")}catch(x){}if(top.id=="fv")closeForm();else $("#cn").click();return}
-  stack.pop();ovClose(top.id)})})();
+  stack.pop();ovClose(top.id);if(vis(top)){stack.push(top);try{history.pushState({ov:top.id},"")}catch(x){}}})})();
 var TSEL="",TL=[],tLet="";
 function tClean(t){return String(t||"").replace(/^[^A-Za-z0-9À-ÿ]+/,"")}
 var GER=(function(){try{return localStorage.getItem("tgeral")!=="0"}catch(e){return true}})();
